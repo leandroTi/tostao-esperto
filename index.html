@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contas Certas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: o amigo que percebe de contas e te dá a dica ao café, em minúsculas e sem palavrões técnicos
+   IDEA: um caderno de notas cheio de rabiscos, onde alguém já fez as contas por ti
+   PICTURE: o "tostão", uma moedinha simpática desenhada à mão, e listas que parecem papelinhos colados
+   COLOUR and TYPE: papel quase branco, tinta preta, amarelo-luz, rosa-crédito, laranja-combustível, verde-água para a poupança; Fredoka + Nunito
+   LAYOUT: cabeçalho com o tostão, separadores em pílula, campos à esquerda e lista à direita, tudo empilhado no telemóvel */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#17161a);--card:light-dark(#ffffff,#222027);--ink:light-dark(#1d1d1b,#f6f2ea);--mute:light-dark(#6b665e,#b5aea3);--yel:#ffd23f;--pink:#ff7eb6;--org:#ff8a3d;--sea:light-dark(#00a38f,#3fd1bc);--red:light-dark(#d6336c,#ff6f9f);--line:light-dark(#ece6da,#37343c);--acc:var(--yel)}
+:root{--sky:#6cc4ff;--lime:#b8e86b;--lil:#b79cff;--cor:#ff6b6b;--mint:#7ee0b5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,4vw,52px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+a{color:inherit}h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+:focus-visible{outline:3px dashed var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:relative;padding-bottom:clamp(18px,3vw,30px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.top svg{width:clamp(150px,16vw,200px);height:auto}
+@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr)}.top svg{position:absolute;top:14px;right:max(5vw,12px);width:88px;height:88px}header h1{font-size:clamp(36px,11vw,46px);padding-right:96px}header p{font-size:17px;margin-top:.5em}.psst{font-size:14px;margin-top:14px;padding:8px 12px}header.band{padding-top:22px}}
+header h1{font-size:clamp(44px,6vw,68px);letter-spacing:-.02em}
+header h1 span{background:linear-gradient(transparent 62%,var(--yel) 62%,var(--yel) 92%,transparent 92%)}
+header p{font-size:clamp(17px,1.8vw,20px);margin:.5em 0 0;max-width:52ch}
+.psst{display:inline-flex;gap:8px;align-items:flex-start;margin-top:18px;background:var(--card);border:2px dashed var(--ink);border-radius:14px;padding:10px 14px;font-size:15px;max-width:52ch;transform:rotate(-.6deg)}
+.psst b{font-family:Fredoka,sans-serif;flex:none}
+.wob{animation:wob 4s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.dd{position:relative}
+.dt{min-height:52px;display:inline-flex;align-items:center;gap:10px;padding:0 18px 0 20px;border:2.5px solid var(--ink);border-radius:999px;font:600 18px Fredoka,sans-serif;background:var(--card);color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.dt:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.dt em{font-style:normal;font-weight:500;font-size:15px;opacity:.85}
+.dt em:not(:empty)::before{content:"· "}
+.dt .ch{display:inline-block;transition:transform .2s;font-size:14px}
+.dt[aria-expanded=true] .ch{transform:rotate(180deg)}
+.dd.cur .dt{background:var(--c);color:#1d1d1b}
+.dl{position:absolute;top:calc(100% + 10px);left:0;z-index:6;list-style:none;margin:0;padding:8px;min-width:min(320px,88vw);background:var(--card);border:2.5px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink)}
+.dd:last-child .dl{left:auto;right:0}
+@media(max-width:700px){nav{position:relative}.dd{position:static}.dl,.dd:last-child .dl{left:0;right:0;min-width:0;top:auto;margin-top:10px}.dt{min-height:48px;font-size:17px;padding:0 14px 0 16px}}
+.dl a{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 12px;border-radius:14px;text-decoration:none;color:var(--ink)}
+.dl a:hover,.dl a:focus-visible{background:var(--bg)}
+.dl a[aria-current=true]{background:var(--c);color:#1d1d1b}
+.dl a span{font:600 17px Fredoka,sans-serif}.dl a small{display:block;font:400 14px Nunito,sans-serif;opacity:.75}
+.dl i,.dt i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid var(--ink)}
+</style>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1><a href="#inicio" style="text-decoration:none"><span>Contas Certas</span></a></h1>
+      <p>A dica de amigo para pagares menos nas contas da casa, do carro e do dia a dia. Nós fazemos as contas, tu ficas com a poupança.</p>
+      <div class="psst"><b>Psst:</b><span>Isto ainda é uma versão de teste. Os nomes e os preços que vês são inventados, só para mostrar como funciona.</span></div>
+    </div>
+    <svg viewBox="0 0 240 240" role="img" aria-label="O tostão, uma moedinha sorridente, a acenar">
+      <defs>
+        <radialGradient id="cu" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ffeb9c"/><stop offset=".55" stop-color="#ffd23f"/><stop offset="1" stop-color="#f0b81c"/></radialGradient>
+        <linearGradient id="cuR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd84f"/><stop offset="1" stop-color="#d99a0e"/></linearGradient>
+      </defs>
+      <ellipse cx="120" cy="222" rx="58" ry="8" fill="var(--line)"/>
+      <g class="wob">
+        <path d="M92 196 l-6 20 M148 196 l6 20" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>
+        <path d="M78 218 h16 M146 218 h16" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
+        <path d="M40 132 q-18-8-20-30" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <path d="M200 126 q22-14 18-44" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <circle cx="120" cy="120" r="82" fill="url(#cuR)" stroke="var(--ink)" stroke-width="6"/>
+        <circle cx="120" cy="120" r="76" fill="none" stroke="#9a6a00" stroke-width="5" stroke-dasharray="2.2 3.6" opacity=".5"/>
+        <circle cx="120" cy="120" r="68" fill="url(#cu)" stroke="#c98f0a" stroke-width="3"/>
+        <circle cx="120" cy="120" r="61" fill="none" stroke="#fff6cc" stroke-width="1.5" opacity=".8"/>
+        <path d="M70 84 q12-20 34-26" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".55"/>
+        <path d="M156 66 l3 7 7 3 -7 3 -3 7 -3-7 -7-3 7-3z" fill="#fff" opacity=".85"/>
+        <circle cx="99" cy="108" r="7" fill="var(--ink)"/><circle cx="141" cy="108" r="7" fill="var(--ink)"/>
+        <circle cx="101.5" cy="105.5" r="2" fill="#fff"/><circle cx="143.5" cy="105.5" r="2" fill="#fff"/>
+        <path d="M98 132 q22 20 44 0" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <circle cx="84" cy="128" r="8" fill="#ff7e9a" opacity=".55"/><circle cx="156" cy="128" r="8" fill="#ff7e9a" opacity=".55"/>
+        <path d="M212 70 l10-12 M224 84 l14-4 M200 64 l0-14" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+  <div class="rx" id="rx" aria-live="polite"></div>
+</div></header>
+
+<style>
+main{border-top:3px solid var(--ink)}
+.sim{display:none}.sim.on{display:block}
+#v-energia{--acc:var(--yel)}#v-credito{--acc:var(--pink)}#v-combustivel{--acc:var(--org)}#v-solar{--acc:var(--sky)}#v-eletrico{--acc:var(--lime)}#v-telecom{--acc:var(--lil)}#v-seguro{--acc:var(--cor)}#v-super{--acc:var(--mint)}
+.grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(22px,4vw,52px);align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.sim h2{font-size:clamp(30px,4vw,44px)}
+.sim h2 u{text-decoration:none;background:var(--acc,var(--yel));padding:0 .15em;border-radius:6px;color:#1d1d1b}
+.lead{margin:12px 0 20px;font-size:18px}
+.f{display:grid;gap:16px}
+.f label{display:grid;gap:5px;font-weight:800;font-size:16px}
+.f small{font-weight:400;color:var(--mute);font-size:14px}
+.f input,.f select{font:inherit;font-size:17px;min-height:48px;padding:8px 14px;border:2.5px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);width:100%}
+.f input:focus,.f select:focus{box-shadow:4px 4px 0 var(--acc);outline:none}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:600 17px Fredoka,sans-serif;min-height:46px;padding:0 18px;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:#1d1d1b}
+.hide{display:none!important}
+.ck{display:flex!important;align-items:center;gap:12px!important;min-height:48px;font-weight:600!important}
+.ck input{width:24px!important;height:24px;min-height:0!important;accent-color:var(--sea)}
+.items{display:grid;gap:0;border:2.5px solid var(--ink);border-radius:16px;background:var(--card);max-height:420px;overflow-y:auto}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 8px 6px 14px;border-top:1.5px dashed var(--line)}
+.it:first-child{border-top:0}.it.on{background:light-dark(#effbf5,#1f2e29)}
+.it span{font-weight:600;font-size:15px}.it small{display:block;font-weight:400}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 20px Fredoka,sans-serif;cursor:pointer;line-height:1}
+.qty output{min-width:1.6em;text-align:center;font:700 18px Fredoka,sans-serif}
+.cat{padding:8px 14px 4px;font:600 13px Fredoka,sans-serif;color:var(--mute);background:var(--bg);border-top:1.5px solid var(--line)}
+.cat:first-child{border-top:0}
+.keep{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.kb{font:600 16px Fredoka,sans-serif;min-height:46px;padding:0 18px;border:2.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.kb.ok{background:var(--sea);color:#fff;box-shadow:none}
+.ks{font-size:14px;color:var(--mute)}.ks button{font:inherit;color:var(--red);background:none;border:0;text-decoration:underline;cursor:pointer;padding:6px 2px;min-height:36px}
+.rx{margin-top:26px;background:var(--card);border:2.5px solid var(--ink);border-radius:22px;padding:18px 22px;box-shadow:6px 6px 0 var(--sea);display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:8px 28px;align-items:center}
+@media(max-width:700px){.rx{grid-template-columns:minmax(0,1fr)}}
+.rx h3{font-size:20px}.rx .tot{font:700 clamp(36px,5vw,52px)/1 Fredoka,sans-serif;color:var(--sea);white-space:nowrap;margin-top:4px}
+.rx .tot span{font-size:.42em;color:var(--ink)}.rx .pm{font-size:17px}
+.rx ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.rx li a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 12px;border:2px solid var(--ink);border-radius:999px;text-decoration:none;font-size:15px;font-weight:600;background:var(--bg)}
+.rx li i{width:10px;height:10px;border-radius:50%;background:var(--c);border:1.5px solid var(--ink)}
+.rx li b{font-family:Fredoka,sans-serif;color:var(--sea)}
+.rx p{margin:0;color:var(--mute);font-size:14px;grid-column:1/-1}
+.gl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:2px}
+.gl>span{font-size:14px;color:var(--mute);margin-right:2px}
+.gl button{font:600 14px Nunito,sans-serif;min-height:36px;padding:2px 12px;border:1.5px dashed var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.gl button[aria-expanded=true]{background:var(--acc);color:#1d1d1b;border-style:solid}
+.gl .gx{flex-basis:100%;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:10px 14px;font-size:15px}
+.gl .gx b{font-family:Fredoka,sans-serif}
+.go{font:600 14px Fredoka,sans-serif;min-height:38px;margin-top:6px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:var(--acc);color:#1d1d1b;cursor:pointer;box-shadow:2px 2px 0 var(--ink);white-space:nowrap}
+.go:active{transform:translate(2px,2px);box-shadow:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;max-width:min(92vw,440px);z-index:9;transition:opacity .2s,transform .2s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.dica{margin-top:22px;background:var(--acc);color:#1d1d1b;border:2.5px solid var(--ink);border-radius:18px;padding:14px 18px;transform:rotate(-1deg);box-shadow:4px 4px 0 var(--ink)}
+.dica b{font-family:Fredoka,sans-serif;font-size:19px;display:block}
+.out{background:var(--card);border:2.5px solid var(--ink);border-radius:22px;padding:clamp(16px,2.6vw,28px);box-shadow:6px 6px 0 var(--acc)}
+.sum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.sum p{margin:0;color:var(--mute);font-size:15px}
+.sum strong{display:block;font-family:Fredoka,sans-serif;font-size:clamp(38px,6vw,58px);line-height:1.05;color:var(--sea);white-space:nowrap}
+.sum strong span{font-size:.4em;color:var(--ink)}
+.pm{display:block;font:600 18px Fredoka,sans-serif;color:var(--sea);margin-top:2px}
+.ref{font-size:14px;color:var(--mute);margin:8px 0 0;flex-basis:100%}
+ol.rank{list-style:none;margin:16px 0 0;padding:0}
+ol.rank li{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:2px dashed var(--line)}
+ol.rank .n{width:36px;height:36px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;font:700 17px Fredoka,sans-serif}
+ol.rank li:first-child .n{background:var(--acc);color:#1d1d1b}
+ol.rank .nm{font-weight:800}
+ol.rank .d{display:block;font-size:14px;color:var(--mute);font-weight:400}
+ol.rank .v{text-align:right;font:700 19px Fredoka,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+ol.rank .v small{display:block;font:600 14px Nunito,sans-serif;color:var(--mute)}
+.tag{display:inline-block;margin-top:5px;background:light-dark(#fff1c2,#4a3d12);color:var(--ink);font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;border:1.5px solid var(--ink)}
+.tag::before{content:"★ "}
+.save{display:inline-block;margin-top:6px;background:var(--sea);color:#fff;font:600 15px Fredoka,sans-serif;padding:3px 12px;border-radius:999px;white-space:nowrap}
+.save.no{background:transparent;color:var(--red);border:2px solid var(--red)}
+.save.eq{background:transparent;color:var(--mute);border:2px solid var(--line)}
+.dn{color:var(--sea)!important}.up{color:var(--red)}
+.mt{height:8px;border-radius:4px;background:var(--line);grid-column:2/4;overflow:hidden}
+.mt span{display:block;height:100%;background:var(--sea);border-radius:4px;transition:width .4s}
+.empty{padding:20px 0;color:var(--mute);display:block!important}
+.src{font-size:14px;color:var(--mute);margin:16px 0 0}
+@media(max-width:600px){ol.rank li{grid-template-columns:2.6em minmax(0,1fr)}ol.rank .v{grid-column:2;text-align:left;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}ol.rank .v small{display:inline}ol.rank .v .save{margin-top:0}.mt{grid-column:2}}
+</style>
+
+<main class="band"><div class="wrap">
+<style>
+#v-inicio h2{font-size:clamp(32px,4.4vw,50px)}
+.hg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font:600 17px Nunito,sans-serif;color:var(--mute);margin:34px 0 14px}
+.hg span{font:700 22px Fredoka,sans-serif;color:#1d1d1b;background:var(--c);border:2.5px solid var(--ink);border-radius:999px;padding:4px 16px;box-shadow:3px 3px 0 var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;gap:6px;min-height:210px;padding:22px;border:2.5px solid var(--ink);border-radius:24px;background:var(--card);text-decoration:none;color:var(--ink);box-shadow:6px 6px 0 var(--c);transition:transform .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--c)}
+.card i{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;background:var(--c);border:2.5px solid var(--ink);color:#1d1d1b;margin-bottom:8px;transform:rotate(-4deg);transition:transform .2s}
+.card:hover i{transform:rotate(4deg) scale(1.05)}
+.card i svg{width:34px;height:34px}
+.card b{font:700 24px/1.1 Fredoka,sans-serif}
+.card>span{font-size:15px;color:var(--mute)}
+.card .cs:not(:empty){align-self:flex-start;background:var(--sea);color:#fff;font:600 14px Fredoka,sans-serif;padding:2px 10px;border-radius:999px;margin-top:4px}
+.card em{white-space:nowrap;margin-top:auto;padding-top:10px;align-self:flex-start;font:600 16px Fredoka,sans-serif;font-style:normal;border-bottom:3px solid var(--c)}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.card{min-height:190px;padding:14px;border-radius:20px}.card b{font-size:19px}.card>span{font-size:14px}.card i{width:48px;height:48px;border-radius:14px}.card i svg{width:26px;height:26px}.hg span{font-size:19px}}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-bottom:14px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;text-decoration:none;font:600 16px Fredoka,sans-serif;background:var(--card);box-shadow:2px 2px 0 var(--ink)}
+.back:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+</style>
+<section class="sim" id="v-inicio">
+  <h2>Em que queres poupar <u style="--acc:var(--yel)">hoje?</u></h2>
+  <p class="lead">Escolhe um simulador. Em menos de um minuto ficas a saber quanto dá para poupar.</p>
+  <h3 class="hg"><span style="--c:var(--yel)">Casa</span>As contas lá de casa</h3><div class="cards"><a class="card" href="#energia" data-v="energia" style="--c:var(--yel)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></i><b>Luz e gás</b><span>Estás a pagar a mais pela luz e pelo gás?</span><small class="cs"></small><em>Vamos lá →</em></a><a class="card" href="#telecom" data-v="telecom" style="--c:var(--lil)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/></svg></i><b>Internet e TV</b><span>Pacotes de internet, TV e telemóvel mais em conta</span><small class="cs"></small><em>Vamos lá →</em></a><a class="card" href="#solar" data-v="solar" style="--c:var(--sky)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></i><b>Painéis solares</b><span>Em quantos anos se pagam na tua casa</span><small class="cs"></small><em>Vamos lá →</em></a><a class="card" href="#super" data-v="super" style="--c:var(--mint)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 10.5a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg></i><b>Supermercado</b><span>O mesmo carrinho, mais barato</span><small class="cs"></small><em>Vamos lá →</em></a></div><h3 class="hg"><span style="--c:var(--org)">Carro</span>Andar sem gastar demais</h3><div class="cards"><a class="card" href="#combustivel" data-v="combustivel" style="--c:var(--org)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6.5 8h5M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></i><b>Combustível</b><span>Os postos mais baratos perto de ti</span><small class="cs"></small><em>Vamos lá →</em></a><a class="card" href="#eletrico" data-v="eletrico" style="--c:var(--lime)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><b>Carro elétrico</b><span>Compensa trocar? E onde carregar</span><small class="cs"></small><em>Vamos lá →</em></a><a class="card" href="#seguro" data-v="seguro" style="--c:var(--cor)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i><b>Seguro do carro</b><span>As seguradoras lado a lado</span><small class="cs"></small><em>Vamos lá →</em></a></div><h3 class="hg"><span style="--c:var(--pink)">Dinheiro</span>Pedir emprestado sem sustos</h3><div class="cards"><a class="card" href="#credito" data-v="credito" style="--c:var(--pink)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.6a4.5 4.5 0 1 0 0 6.8M7 10.5h6M7 13.5h6"/></svg></i><b>Crédito</b><span>Casa, pessoal ou carro: qual o banco mais barato</span><small class="cs"></small><em>Vamos lá →</em></a></div>
+</section>
+
+
+<section class="sim" id="v-energia">
+  <a class="back" href="#inicio">← Todos os simuladores</a>
+  <div class="grid">
+    <div>
+      <h2>Luz e gás: estás a pagar <u>a mais?</u></h2>
+      <p class="lead">Diz-nos quanto gastas. Nós pomos todas as ofertas em fila, da mais barata à mais cara, já com as promoções do momento.</p>
+      <form class="f" id="fe">
+        <div class="seg" role="group" aria-label="tipo de fornecimento">
+          <button type="button" data-t="luz" aria-pressed="true">Só luz</button>
+          <button type="button" data-t="gas" aria-pressed="false">Só gás</button>
+          <button type="button" data-t="dual" aria-pressed="false">Luz + gás</button>
+        </div>
+        <div class="pair" id="e_luz">
+          <label>Luz por mês (kWh)<small>Vem na fatura, lá para o meio</small><input id="e_k" type="number" inputmode="decimal" min="0" value="250"></label>
+          <label>Potência (kVA)<small>Também vem na fatura</small>
+            <select id="e_pot"><option value="3.45">3,45</option><option value="4.6">4,6</option><option value="5.75">5,75</option><option value="6.9" selected>6,9</option><option value="10.35">10,35</option></select></label>
+        </div>
+        <label id="e_gasl" class="hide">Gás por mês (kWh)<small>Está na fatura do gás</small><input id="e_g" type="number" inputmode="decimal" min="0" value="300"></label>
+        <label>Quanto pagas hoje por mês (€)<small>Opcional, mas assim dizemos-te quanto poupas a sério</small><input id="e_now" type="number" inputmode="decimal" min="0" placeholder="Por exemplo, 55"></label>
+        <label class="ck"><input type="checkbox" id="e_pr" checked>Contar com as promoções do momento (1.º ano)</label>
+        <div class="gl" data-t="kwh,kva,dual"></div>
+        <div class="keep" data-f="fe"><button type="button" class="kb">Guardar para a próxima vez</button><span class="ks"></span></div>
+      </form>
+      <div class="dica"><b>Dica de amigo</b>Mudar de comercializador é grátis e a luz não se apaga nem um segundo. A sério.</div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="sum" id="e_sum"></div>
+      <ol class="rank" id="e_list"></ol>
+      <p class="src">Na versão a sério, os preços vêm da lista oficial da ERSE, para onde os comercializadores são obrigados a mandar as ofertas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sim" id="v-credito">
+  <a class="back" href="#inicio">← Todos os simuladores</a>
+  <div class="grid">
+    <div>
+      <h2>Crédito <u>sem sustos</u></h2>
+      <p class="lead">Diz quanto precisas e por quanto tempo. Pomos os bancos lado a lado, do que te sai mais barato ao que te sai mais caro.</p>
+      <form class="f" id="fc">
+        <div class="seg" role="group" aria-label="tipo de crédito">
+          <button type="button" data-t="hab" aria-pressed="true">Casa</button>
+          <button type="button" data-t="pes" aria-pressed="false">Pessoal</button>
+          <button type="button" data-t="auto" aria-pressed="false">Carro</button>
+        </div>
+        <label>Quanto precisas (€)<input id="c_m" type="number" inputmode="decimal" min="0" step="500" value="150000"></label>
+        <div class="pair">
+          <label>Durante quantos anos<input id="c_a" type="number" inputmode="numeric" min="1" max="40" value="30"></label>
+          <label id="c_eul">Euribor 12 meses (%)<small>Valor de exemplo</small><input id="c_eu" type="number" inputmode="decimal" step="0.01" value="2.25"></label>
+        </div>
+        <label>Quanto pagas hoje por mês (€)<small>Opcional, para saberes se compensa mudar de banco</small><input id="c_now" type="number" inputmode="decimal" min="0" placeholder="Por exemplo, 720"></label>
+        <label class="ck"><input type="checkbox" id="c_pr" checked>Contar com promoções e descontos no spread</label>
+        <div class="gl" data-t="euribor,spread,tan,taeg"></div>
+        <div class="keep" data-f="fc"><button type="button" class="kb">Guardar para a próxima vez</button><span class="ks"></span></div>
+      </form>
+      <div class="dica"><b>Dica de amigo</b>Não te deixes levar só pelo spread. Compara a TAEG: é ela que diz quanto o crédito te custa mesmo, com seguros e comissões.</div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="sum" id="c_sum"></div>
+      <ol class="rank" id="c_list"></ol>
+      <p class="src">Contas aproximadas, sem seguros nem comissões. Antes de assinar, pede a cada banco a ficha FINE. É lá que está o custo real.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sim" id="v-combustivel">
+  <a class="back" href="#inicio">← Todos os simuladores</a>
+  <div class="grid">
+    <div>
+      <h2>Onde se atesta <u>mais barato?</u></h2>
+      <p class="lead">Escolhe onde estás e até onde estás disposto a ir. Mostramos os postos por perto, do mais baratinho para cima.</p>
+      <form class="f" id="ff">
+        <label>Onde estás<small>Nesta versão de teste: Lisboa, Porto, Braga, Coimbra, Leiria, Aveiro, Viseu, Setúbal, Évora ou Faro</small>
+          <input id="f_loc" list="locs" value="Lisboa" autocomplete="off"></label>
+        <datalist id="locs"></datalist>
+        <div class="pair">
+          <label>Até onde vais<select id="f_r"><option value="5">5 km</option><option value="10" selected>10 km</option><option value="20">20 km</option><option value="30">30 km</option></select></label>
+          <label>O teu combustível<select id="f_t"><option value="g">Gasóleo simples</option><option value="e">Gasolina 95 simples</option><option value="p">GPL auto</option></select></label>
+        </div>
+        <div class="pair"><label>Quantos litros pões de cada vez<input id="f_l" type="number" inputmode="decimal" min="0" value="50"></label><label>Quantas vezes atestas por mês<input id="f_n" type="number" inputmode="decimal" min="0" step="0.5" value="2"></label></div>
+        <label class="ck"><input type="checkbox" id="f_pr" checked>Contar com descontos de cartões e campanhas</label>
+        <div class="gl" data-t="gpl,simples"></div>
+        <div class="keep" data-f="ff"><button type="button" class="kb">Guardar para a próxima vez</button><span class="ks"></span></div>
+      </form>
+      <div class="dica"><b>Dica de amigo</b>Os postos dos hipermercados costumam ser dos mais baratos. E não vale a pena fazer 20 km para poupar 2 cêntimos.</div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="sum" id="f_sum"></div>
+      <ol class="rank" id="f_list"></ol>
+      <p class="src">Na versão a sério, os preços vêm do portal da DGEG, atualizados várias vezes por dia.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sim" id="v-solar">
+  <a class="back" href="#inicio">← Todos os simuladores</a>
+  <div class="grid">
+    <div>
+      <h2>Painéis solares: <u>em quantos anos</u> se pagam?</h2>
+      <p class="lead">Diz-nos onde moras e quanto gastas. Comparamos os orçamentos dos instaladores e ordenamos pelo que se paga mais depressa.</p>
+      <form class="f" id="fs">
+        <label>Onde moras<select id="s_loc"></select></label>
+        <div class="pair">
+          <label>Luz por mês (kWh)<small>Vem na fatura</small><input id="s_k" type="number" inputmode="decimal" min="0" value="300"></label>
+          <label>Preço do kWh (€)<small>O que pagas hoje</small><input id="s_p" type="number" inputmode="decimal" min="0" step="0.001" value="0.18"></label>
+        </div>
+        <label class="ck"><input type="checkbox" id="s_pr" checked>Contar com as promoções dos instaladores</label>
+        <div class="gl" data-t="kwp,autoconsumo,kwh"></div>
+        <div class="keep" data-f="fs"><button type="button" class="kb">Guardar para a próxima vez</button><span class="ks"></span></div>
+      </form>
+      <div class="dica"><b>Dica de amigo</b>Os painéis rendem mais virados a sul e sem sombras. Antes de pedires orçamento, vê se há apoios do Fundo Ambiental abertos.</div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="sum" id="s_sum"></div>
+      <ol class="rank" id="s_list"></ol>
+      <p class="src">Contas aproximadas: produção média da tua zona, 70% da energia gasta em casa e o resto vendido à rede a 5 cênt./kWh. Na versão a sério, a produção vem do PVGIS, a ferramenta gratuita da Comissão Europeia.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sim" id="v-eletrico">
+  <a class="back" href="#inicio">← Todos os simuladores</a>
+  <div class="grid">
+    <div>
+      <h2>Carro elétrico: <u>compensa?</u></h2>
+      <p class="lead">Compara o que gastas hoje em combustível com o que gastarias a carregar um elétrico, em casa ou na rua.</p>
+      <form class="f" id="fv">
+        <label>Quantos km fazes por ano<input id="v_km" type="number" inputmode="decimal" min="0" step="500" value="15000"></label>
+        <div class="pair">
+          <label>O teu carro gasta (L/100 km)<input id="v_c" type="number" inputmode="decimal" min="0" step="0.1" value="6.5"></label>
+          <label>Preço do combustível (€/L)<input id="v_f" type="number" inputmode="decimal" min="0" step="0.001" value="1.85"></label>
+        </div>
+        <label>Um elétrico gasta (kWh/100 km)<small>A maioria anda entre 14 e 20</small><input id="v_e" type="number" inputmode="decimal" min="0" step="0.5" value="16"></label>
+        <label class="ck"><input type="checkbox" id="v_pr" checked>Contar com promoções dos operadores</label>
+        <div class="gl" data-t="kwh100,bihorario,mobie"></div>
+        <div class="keep" data-f="fv"><button type="button" class="kb">Guardar para a próxima vez</button><span class="ks"></span></div>
+      </form>
+      <div class="dica"><b>Dica de amigo</b>O mais barato é carregar em casa, à noite, com tarifário bi-horário. A rede pública fica para as viagens.</div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="sum" id="v_sum"></div>
+      <ol class="rank" id="v_list"></ol>
+      <p class="src">Custo por ano se carregasses sempre dessa forma. Na versão a sério, os preços dos postos públicos vêm da rede Mobi.E.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sim" id="v-telecom">
+  <a class="back" href="#inicio">← Todos os simuladores</a>
+  <div class="grid">
+    <div>
+      <h2>Internet, TV e telemóvel <u>mais em conta</u></h2>
+      <p class="lead">Diz-nos o que usas lá em casa. Mostramos os pacotes do mais barato ao mais caro, já com as promoções de entrada.</p>
+      <form class="f" id="ft">
+        <div class="seg" role="group" aria-label="o que precisas">
+          <button type="button" data-t="net" aria-pressed="false">Só internet</button>
+          <button type="button" data-t="TV" aria-pressed="true">Internet + TV</button>
+          <button type="button" data-t="all" aria-pressed="false">Internet + TV + telemóvel</button>
+        </div>
+        <label id="t_siml" class="hide">Quantos telemóveis<input id="t_sim" type="number" inputmode="numeric" min="1" max="6" value="2"></label>
+        <label>Quanto pagas hoje por mês (€)<small>Opcional, para saberes quanto poupas</small><input id="t_now" type="number" inputmode="decimal" min="0" placeholder="Por exemplo, 50"></label>
+        <label class="ck"><input type="checkbox" id="t_pr" checked>Contar com as promoções do momento (1.º ano)</label>
+        <div class="gl" data-t="fidelizacao,promo"></div>
+        <div class="keep" data-f="ft"><button type="button" class="kb">Guardar para a próxima vez</button><span class="ks"></span></div>
+      </form>
+      <div class="dica"><b>Dica de amigo</b>Antes de mudar, liga ao teu operador e diz que vais sair. Muitas vezes aparece logo um desconto. E confirma quando acaba a fidelização, para não pagares multa.</div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="sum" id="t_sum"></div>
+      <ol class="rank" id="t_list"></ol>
+      <p class="src">Valores médios por mês no 1.º ano. Depois das promoções, o preço sobe para o valor indicado.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sim" id="v-seguro">
+  <a class="back" href="#inicio">← Todos os simuladores</a>
+  <div class="grid">
+    <div>
+      <h2>Seguro do carro <u>sem pagar a mais</u></h2>
+      <p class="lead">Toda a gente tem de ter, quase ninguém compara. Diz-nos meia dúzia de coisas e pomos as seguradoras em fila.</p>
+      <form class="f" id="fg">
+        <div class="seg" role="group" aria-label="cobertura">
+          <button type="button" data-t="ter" aria-pressed="true">Contra terceiros</button>
+          <button type="button" data-t="dp" aria-pressed="false">Com danos próprios</button>
+        </div>
+        <div class="pair">
+          <label>A tua idade<input id="g_age" type="number" inputmode="numeric" min="18" max="99" value="40"></label>
+          <label>Anos de carta<input id="g_carta" type="number" inputmode="numeric" min="0" max="80" value="15"></label>
+        </div>
+        <label id="g_vall" class="hide">Quanto vale o carro (€)<input id="g_val" type="number" inputmode="decimal" min="0" step="500" value="15000"></label>
+        <label>Quanto pagas hoje por ano (€)<small>Opcional, para saberes quanto poupas</small><input id="g_now" type="number" inputmode="decimal" min="0" placeholder="Por exemplo, 280"></label>
+        <label class="ck"><input type="checkbox" id="g_pr" checked>Contar com descontos e campanhas</label>
+        <div class="gl" data-t="terceiros,danos,sinistro"></div>
+        <div class="keep" data-f="fg"><button type="button" class="kb">Guardar para a próxima vez</button><span class="ks"></span></div>
+      </form>
+      <div class="dica"><b>Dica de amigo</b>Pede à tua seguradora o histórico de sinistros. Se não tiveste acidentes, as outras dão-te melhores preços.</div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="sum" id="g_sum"></div>
+      <ol class="rank" id="g_list"></ol>
+      <p class="src">Preços indicativos. O valor final depende do carro, da morada e do teu histórico.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sim" id="v-super">
+  <a class="back" href="#inicio">← Todos os simuladores</a>
+  <div class="grid">
+    <div>
+      <h2>O mesmo carrinho, <u>mais barato</u></h2>
+      <p class="lead">Junta com o botão + o que compras numa semana. Comparamos o mesmo carrinho em todos os supermercados.</p>
+      <form class="f" id="fm">
+        <label>Onde costumas ir<select id="m_cur"></select></label>
+        <div class="items" id="m_items"></div>
+        <label class="ck"><input type="checkbox" id="m_pr" checked>Contar com o cartão de cliente</label>
+        <div class="gl" data-t="cartao,porkg"></div>
+        <div class="keep" data-f="fm"><button type="button" class="kb">Guardar para a próxima vez</button><span class="ks"></span></div>
+      </form>
+      <div class="dica"><b>Dica de amigo</b>Compara o preço por quilo ou por litro, não o da embalagem. E nem sempre a marca branca é a mais barata.</div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="sum" id="m_sum"></div>
+      <ol class="rank" id="m_list"></ol>
+      <p class="src">Preços dos mesmos produtos em todos os supermercados. Na versão a sério, os preços teriam de ser recolhidos loja a loja ou cedidos pelas próprias marcas.</p>
+    </div>
+  </div>
+</section>
+
+</div></main>
+
+<style>
+footer{border-top:3px solid var(--ink);font-size:15px}
+footer .wrap{display:grid;gap:10px}
+footer small{color:var(--mute);font-size:14px}
+</style>
+<footer class="band"><div class="wrap">
+  <p style="margin:0"><b style="font-family:Fredoka,sans-serif;font-size:20px">Contas Certas</b> · feito com uma calculadora e muita boa vontade.</p>
+  <small>Isto são estimativas para te ajudar a decidir. Antes de assinares seja o que for, lê o contrato. Sim, até as letras pequeninas.</small>
+  <small>Chegaste ao fundo da página. Já que aqui estás, vai beber um copo de água.</small>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const eur=new Intl.NumberFormat('pt-PT',{style:'currency',currency:'EUR'});
+const eur3=new Intl.NumberFormat('pt-PT',{style:'currency',currency:'EUR',minimumFractionDigits:3});
+const km1=new Intl.NumberFormat('pt-PT',{maximumFractionDigits:1});
+const v=id=>{const x=parseFloat(String($(id).value).replace(',','.'));return isFinite(x)&&x>=0?x:0};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const badge=a=>a>0.5?`<span class="save">Poupas ${eur.format(a/12)}/mês</span><small class="dn">${eur.format(a)}/ano</small>`:a<-0.5?`<span class="save no">Pagas mais ${eur.format(-a/12)}/mês</span><small class="up">${eur.format(-a)}/ano</small>`:`<span class="save eq">Fica igual</span>`;
+const save2=a=>`<p>Dá para poupar até<strong>${eur.format(Math.max(a,0))}<span> /ano</span></strong><b class="pm">ou seja, ${eur.format(Math.max(a,0)/12)} por mês</b></p>`;
+const diff=(d,unit)=>d>0.005?`<small class="dn">poupa ${eur.format(d)}${unit}</small>`:d<-0.005?`<small class="up">mais ${eur.format(-d)}${unit}</small>`:'';
+
+/* ===== DADOS DE EXEMPLO (na versão final vêm da ERSE, dos bancos e da DGEG) ===== */
+const ENERGIA=[ // p: €/kWh luz, d: €/dia potência 6,9 kVA, pg: €/kWh gás, dg: €/dia gás, dual: desconto % luz+gás
+  {n:'Comercializador A',o:'Tarifa Casa',p:.1612,d:.312,pg:.0975,dg:.155,dual:4,pr:{pct:15,m:6,t:'-15% na energia nos primeiros 6 meses'}},
+  {n:'Comercializador B',o:'Simples Online',p:.1549,d:.348,pg:.1032,dg:.142,dual:0},
+  {n:'Comercializador C',o:'Eco Verde',p:.1698,d:.296,pr:{bonus:60,t:'Oferta de 60 € na adesão'}},
+  {n:'Comercializador D',o:'Preço Fixo 12 Meses',p:.1587,d:.330,pg:.0951,dg:.171,dual:6},
+  {n:'Comercializador E',o:'Base',p:.1735,d:.287,pg:.0998,dg:.149,dual:2,pr:{mes:3,t:'-3 €/mês com débito direto e fatura eletrónica'}},
+  {n:'Comercializador F',o:'Poupança+',p:.1521,d:.365},
+  {n:'Comercializador G',o:'Família',p:.1650,d:.305,pg:.1060,dg:.138,dual:5,pr:{pct:10,m:12,t:'-10% na energia durante 12 meses'}},
+  {n:'Comercializador H',o:'Digital',p:.1574,d:.322,pg:.1011,dg:.160,dual:3},
+  {n:'Comercializador I',o:'Clássica',p:.1802,d:.279,pr:{bonus:100,t:'Oferta de 100 € em cartão-presente'}},
+  {n:'Comercializador J',o:'Indexada',p:.1495,d:.371,pg:.0925,dg:.180,dual:0}
+];
+const POT={'3.45':.55,'4.6':.7,'5.75':.85,'6.9':1,'10.35':1.45};
+const BANCOS=[ // s: spread habitação %, pes / auto: TAN %
+  {n:'Banco A',s:.85,pes:9.9,auto:7.4,pr:{bs:.20,bt:1,t:'Spread -0,20 p.p. com ordenado domiciliado e seguros no banco'}},{n:'Banco B',s:1.00,pes:8.7,auto:6.9},
+  {n:'Banco C',s:.70,pes:10.5,auto:7.9},{n:'Banco D',s:1.15,pes:8.2,auto:6.5,pr:{bs:.40,bt:1.5,t:'Spread -0,40 p.p. com cartão de crédito, ordenado e seguros'}},
+  {n:'Banco E',s:.95,pes:11.2,auto:8.3},{n:'Banco F',s:.80,pes:9.4,auto:7.1,pr:{bonus:500,t:'Campanha: 500 € de devolução na escritura'}},
+  {n:'Banco G',s:1.30,pes:7.9,auto:6.2,pr:{bs:.50,bt:.8,t:'Campanha: spread -0,50 p.p. com pacote de produtos'}},{n:'Banco H',s:.90,pes:12.0,auto:8.8}
+];
+const LOCS={Lisboa:[38.7223,-9.1393],Porto:[41.1579,-8.6291],Braga:[41.5454,-8.4265],Coimbra:[40.2033,-8.4103],Leiria:[39.7436,-8.8071],Aveiro:[40.6405,-8.6538],Viseu:[40.6566,-7.9125],'Setúbal':[38.5244,-8.8882],'Évora':[38.5714,-7.9135],Faro:[37.0194,-7.9304]};
+const NOMES=['Posto Avenida','Posto da Rotunda','Posto Central','Posto do Hipermercado','Posto da Estação','Posto Norte','Posto Sul','Posto da Variante','Posto Económico','Posto do Parque','Posto da Ponte','Posto Industrial','Posto Nascente','Posto Poente','Posto da Feira','Posto do Largo'];
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const DESC={Avenida:{c:.10,t:'-10 cênt./litro com cartão de cliente'},Central:{c:.06,t:'-6 cênt./litro com a aplicação da marca'},Norte:{c:.12,t:'Campanha: -12 cênt./litro ao fim de semana'},Estação:{c:.05,t:'-5 cênt./litro ao pagar com cartão parceiro'}};
+const POSTOS=[];
+Object.entries(LOCS).forEach(([loc,[la,lo]],i)=>{const r=rng(i*97+13);NOMES.forEach((nm,j)=>{
+  const dk=Math.sqrt(r())*32,ang=r()*Math.PI*2,cheap=nm.includes('Hiper')||nm.includes('Económico')?-.07:0;
+  const dk2=Object.keys(DESC).find(k=>nm.includes(k));POSTOS.push({pr:dk2?DESC[dk2]:null,n:nm,la:la+dk*Math.sin(ang)/111,lo:lo+dk*Math.cos(ang)/(111*Math.cos(la*Math.PI/180)),
+    g:+(1.78+r()*.16+cheap).toFixed(3),e:+(1.83+r()*.17+cheap).toFixed(3),p:r()<.6?+(.92+r()*.14+cheap/2).toFixed(3):null});
+})});
+$('locs').innerHTML=Object.keys(LOCS).map(l=>`<option value="${esc(l)}">`).join('');
+
+/* ===== LUZ E GÁS ===== */
+let et='luz';
+function energia(){
+  const k=v('e_k'),f=POT[$('e_pot').value]||1,g=v('e_g'),now=v('e_now');
+  const rows=ENERGIA.filter(o=>et==='luz'||o.pg!=null).filter(o=>et!=='dual'||o.dual!=null).map(o=>{
+    const luz=(k*o.p+o.d*f*30.4)*12,gas=o.pg!=null?(g*o.pg+o.dg*30.4)*12:0;
+    let a=et==='luz'?luz:et==='gas'?gas:(luz+gas)*(1-o.dual/100);
+    const en=(et!=='gas'?k*o.p:0)+(et!=='luz'&&o.pg!=null?g*o.pg:0),pr=o.pr;
+    let pv=0;if(pr&&$('e_pr').checked){pv=pr.pct?en*pr.pct/100*pr.m:pr.bonus?pr.bonus:pr.mes*12;a-=pv}
+    const det=et==='luz'?`${eur3.format(o.p)}/kWh · potência ${eur3.format(o.d*f)}/dia`:et==='gas'?`${eur3.format(o.pg)}/kWh · fixo ${eur3.format(o.dg)}/dia`:`Luz ${eur3.format(o.p)}/kWh · gás ${eur3.format(o.pg)}/kWh${o.dual?` · desconto ${o.dual}%`:''}`;
+    return{n:o.n,o:o.o,a,det,pt:pv?pr.t:''};
+  }).sort((x,y)=>x.a-y.a);
+  const best=rows[0],worst=rows[rows.length-1];
+  const ref=now?now*12:worst.a;
+  SAV.energia=ref-best.a;$('e_sum').innerHTML=`${save2(ref-best.a)}<p>A mais barata: ${esc(best.n)}, ${eur.format(best.a)}/ano</p><p class="ref">${now?`Comparado com o que pagas hoje (${eur.format(now)}/mês).`:'Comparado com a oferta mais cara. Diz-nos quanto pagas hoje e fazemos as contas à tua poupança real.'}</p>`;
+  $('e_list').innerHTML=rows.map((r,i)=>`<li><span class="n">${i+1}</span><span class="nm">${esc(r.n)} · ${esc(r.o)}<span class="d">${r.det}</span>${r.pt?`<span class="tag">${esc(r.pt)}</span>`:''}</span><span class="v">${eur.format(r.a)}<small>${eur.format(r.a/12)}/mês</small>${badge(ref-r.a)}${go(r.n+' · '+r.o,'Quero esta!')}</span><div class="mt"><span style="width:${best.a/r.a*100}%"></span></div></li>`).join('');
+}
+$('fe').querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+  et=b.dataset.t;$('fe').querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('e_luz').classList.toggle('hide',et==='gas');$('e_gasl').classList.toggle('hide',et==='luz');run();
+}));
+
+/* ===== CRÉDITO ===== */
+let ct='hab';
+const TIPO={hab:{m:150000,a:30},pes:{m:10000,a:5},auto:{m:20000,a:7}};
+function credito(){
+  const C=v('c_m'),n=Math.round(v('c_a')*12),eu=parseFloat($('c_eu').value)||0,now=v('c_now');
+  if(!C||!n){SAV.credito=0;$('c_sum').innerHTML='<p>Falta só dizeres quanto precisas e durante quantos anos.</p>';$('c_list').innerHTML='';return}
+  const rows=BANCOS.map(b=>{
+    const on=b.pr&&$('c_pr').checked,bs=on&&b.pr.bs?(ct==='hab'?b.pr.bs:b.pr.bt):0,sp=b.s-(ct==='hab'?bs:0);
+    const tan=Math.max(0,ct==='hab'?eu+sp:b[ct]-bs),r=tan/1200,p=r?C*r/(1-Math.pow(1+r,-n)):C/n,bon=on&&b.pr.bonus&&ct==='hab'?b.pr.bonus:0;
+    const pt=!on?'':ct==='hab'?b.pr.t:b.pr.t.replace(/[Ss]pread -[\d,]+ p\.p\./,`TAN -${String(b.pr.bt||0).replace('.',',')} p.p.`);
+    return{n:b.n,tan,p,t:p*n-bon,pt:(bs||bon)?pt:'',det:ct==='hab'?`Euribor + spread ${sp.toFixed(2).replace('.',',')}% = TAN ${tan.toFixed(2).replace('.',',')}%`:`TAN ${tan.toFixed(2).replace('.',',')}%`};
+  }).sort((x,y)=>x.t-y.t);
+  const best=rows[0],worst=rows[rows.length-1];
+  const refT=now?now*n:worst.t;
+  SAV.credito=(refT-best.t)/n*12;$('c_sum').innerHTML=`${save2((refT-best.t)/n*12)}<p>A prestação mais baixa: ${esc(best.n)}, ${eur.format(best.p)}/mês · ${eur.format(Math.max(refT-best.t,0))} no total do empréstimo</p><p class="ref">${now?`Comparado com o que pagas hoje (${eur.format(now)}/mês), durante ${n} meses.`:'Comparado com o banco mais caro. Diz-nos quanto pagas hoje e fazemos as contas à tua poupança real.'}</p>`;
+  $('c_list').innerHTML=rows.map((r,i)=>`<li><span class="n">${i+1}</span><span class="nm">${esc(r.n)}<span class="d">${r.det} · total ${eur.format(r.t)}</span>${r.pt?`<span class="tag">${esc(r.pt)}</span>`:''}</span><span class="v">${eur.format(r.p)}<small>Por mês</small>${badge((refT-r.t)/n*12)}${go(r.n,'Pedir proposta')}</span><div class="mt"><span style="width:${best.t/r.t*100}%"></span></div></li>`).join('');
+}
+$('fc').querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+  ct=b.dataset.t;$('fc').querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('c_m').value=TIPO[ct].m;$('c_a').value=TIPO[ct].a;$('c_eul').classList.toggle('hide',ct!=='hab');run();
+}));
+
+/* ===== COMBUSTÍVEL ===== */
+const hav=(a,b,c,d)=>{const R=6371,t=x=>x*Math.PI/180,dl=t(c-a),dn=t(d-b),h=Math.sin(dl/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toLowerCase();
+function combustivel(){
+  const q=norm($('f_loc').value),key=Object.keys(LOCS).find(k=>norm(k)===q),R=+$('f_r').value,t=$('f_t').value,L=v('f_l'),fx=v('f_n');
+  if(!key){SAV.combustivel=0;$('f_sum').innerHTML='<p>Escolhe uma localidade da lista.</p>';$('f_list').innerHTML='<li class="empty">Nesta versão de teste só temos as 10 localidades da lista.</li>';return}
+  const [la,lo]=LOCS[key];
+  const rows=POSTOS.filter(p=>p[t]!=null).map(p=>{const d=p.pr&&$('f_pr').checked?p.pr:null;return{...p,dist:hav(la,lo,p.la,p.lo),base:p[t],pr:+(p[t]-(d?d.c:0)).toFixed(3),pt:d?d.t:''}}).filter(p=>p.dist<=R).sort((x,y)=>x.pr-y.pr||x.dist-y.dist);
+  if(!rows.length){SAV.combustivel=0;$('f_sum').innerHTML='<p>Nenhum posto por aqui.</p>';$('f_list').innerHTML='<li class="empty">Experimenta ir um bocadinho mais longe.</li>';return}
+  const best=rows[0],worst=rows[rows.length-1];
+  SAV.combustivel=(worst.pr-best.pr)*L*fx*12;$('f_sum').innerHTML=`${save2((worst.pr-best.pr)*L*fx*12)}<p>O mais baratinho: ${esc(best.n)}, ${eur3.format(best.pr)}/litro · ${rows.length} postos até ${R} km</p><p class="ref">Comparado com o posto mais caro deste raio, com ${km1.format(L)} L de cada vez e ${km1.format(fx)} vezes por mês.</p>`;
+  $('f_list').innerHTML=rows.map((r,i)=>`<li><span class="n">${i+1}</span><span class="nm">${esc(r.n)}<span class="d">A ${km1.format(r.dist)} km${r.pt?` · na bomba ${eur3.format(r.base)}`:''}</span>${r.pt?`<span class="tag">${esc(r.pt)}</span>`:''}</span><span class="v">${eur3.format(r.pr)}<small>${L?eur.format(r.pr*L)+' o depósito':''}</small>${r===worst?'<span class=\"save eq\">O mais caro do raio</span>':badge((worst.pr-r.pr)*L*fx*12)}${go(r.n,'Levar-me lá')}</span><div class="mt"><span style="width:${(worst.pr-r.pr)/((worst.pr-best.pr)||1)*100}%"></span></div></li>`).join('');
+}
+
+
+/* ===== AJUDAS COMUNS ===== */
+const go=(n,l)=>l?`<button type="button" class="go" data-n="${esc(n)}" data-l="${esc(l)}">${l}</button>`:'';
+const row=(i,r)=>`<li><span class="n">${i+1}</span><span class="nm">${esc(r.n)}<span class="d">${r.d}</span>${r.t?`<span class="tag">${esc(r.t)}</span>`:''}</span><span class="v">${r.v}<small>${r.s||''}</small>${r.b||''}${go(r.n,r.g)}</span><div class="mt"><span style="width:${Math.max(0,Math.min(100,r.w))}%"></span></div></li>`;
+const head=(a,line,ref)=>`${save2(a)}<p>${line}</p>${ref?`<p class="ref">${ref}</p>`:''}`;
+const segs=(fid,cb)=>$(fid).querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{$(fid).querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.t);run()}));
+const n1=new Intl.NumberFormat('pt-PT',{maximumFractionDigits:1}),n0=new Intl.NumberFormat('pt-PT',{maximumFractionDigits:0});
+
+/* ===== PAINÉIS SOLARES (exemplo) ===== */
+const SOL_Y={Lisboa:1550,Porto:1400,Braga:1380,Coimbra:1450,Leiria:1450,Aveiro:1420,Viseu:1430,'Setúbal':1560,'Évora':1600,Faro:1650};
+const SOLAR=[
+  {n:'Instalador A',k:3,c:4200,pr:{pct:10,t:'-10% na instalação até ao fim do mês'}},
+  {n:'Instalador B',k:4,c:5300},
+  {n:'Instalador C',k:3,c:3900,pr:{off:300,t:'300 € de desconto a pronto pagamento'}},
+  {n:'Instalador D',k:5,c:6800,pr:{off:250,t:'Oferta da monitorização (250 €)'}},
+  {n:'Instalador E',k:4,c:5600,pr:{pct:8,t:'-8% para quem já é cliente de energia'}},
+  {n:'Instalador F',k:2,c:2900}
+];
+$('s_loc').innerHTML=Object.keys(LOCS).map(l=>`<option>${esc(l)}</option>`).join('');
+function solar(){
+  const Y=SOL_Y[$('s_loc').value]||1500,cons=v('s_k')*12,p=v('s_p'),on=$('s_pr').checked;
+  const rows=SOLAR.map(o=>{
+    const prod=o.k*Y,self=Math.min(prod*.7,cons),sav=self*p+(prod-self)*.05;
+    const off=on&&o.pr?(o.pr.pct?o.c*o.pr.pct/100:o.pr.off):0,cost=o.c-off,pb=sav>0?cost/sav:Infinity;
+    return{n:o.n,cost,sav,pb,t:off?o.pr.t:'',d:`${n1.format(o.k)} kWp · ${eur.format(cost)} · produz ${n0.format(prod)} kWh/ano`};
+  }).sort((a,b)=>a.pb-b.pb);
+  const best=rows[0];
+  if(!isFinite(best.pb)){SAV.solar=0;$('s_sum').innerHTML='<p>Indica o consumo e o preço do kWh.</p>';$('s_list').innerHTML='';return}
+  SAV.solar=best.sav;$('s_sum').innerHTML=`<p>Paga-se em apenas<strong>${n1.format(best.pb)}<span> anos</span></strong></p><p>A melhor: ${esc(best.n)} · poupas ${eur.format(best.sav/12)}/mês, ou seja, ${eur.format(best.sav)}/ano</p>`;
+  $('s_list').innerHTML=rows.map((r,i)=>row(i,{...r,g:'Pedir orçamento',v:`${n1.format(r.pb)} anos`,s:'Para se pagar',b:badge(r.sav),w:best.pb/r.pb*100})).join('');
+}
+
+/* ===== CARRO ELÉTRICO (exemplo) ===== */
+const CARGA=[
+  {n:'Em casa · bi-horário (à noite)',p:.11},
+  {n:'Em casa · tarifário simples',p:.18},
+  {n:'Operador A · posto público',p:.32,pr:{c:.05,t:'-5 cênt./kWh com a aplicação'}},
+  {n:'Operador B · posto público',p:.29},
+  {n:'Operador C · carregamento rápido',p:.45,pr:{c:.08,t:'Campanha: -8 cênt./kWh até ao fim do ano'}},
+  {n:'Parque de supermercado',p:.25},
+  {n:'Operador D · posto público',p:.35}
+];
+function eletrico(){
+  const km=v('v_km'),comb=km*v('v_c')/100*v('v_f'),e=v('v_e'),on=$('v_pr').checked;
+  const rows=CARGA.map(o=>{const c=on&&o.pr?o.pr.c:0,pe=o.p-c,cost=km*e/100*pe;
+    return{n:o.n,cost,t:c?o.pr.t:'',d:`${eur3.format(pe)}/kWh · ${eur.format(e*pe)} por 100 km`}}).sort((a,b)=>a.cost-b.cost);
+  const best=rows[0],worst=rows[rows.length-1];
+  SAV.eletrico=comb-best.cost;$('v_sum').innerHTML=head(comb-best.cost,`O teu carro hoje gasta ${eur.format(comb)}/ano em combustível`,`Melhor opção: ${esc(best.n)}. Comparado com o que gastas hoje em combustível.`);
+  $('v_list').innerHTML=rows.map((r,i)=>row(i,{...r,g:'Ver oferta',v:eur.format(r.cost),s:'Por ano',b:badge(comb-r.cost),w:best.cost/r.cost*100})).join('');
+}
+
+/* ===== TELECOMUNICAÇÕES (exemplo) ===== */
+const PACK=[
+  {n:'Operador A',net:29.99,tv:42.99,all:54.99,sim:8,f:24,pr:{m:6,off:10,t:'-10 €/mês nos primeiros 6 meses'}},
+  {n:'Operador B',net:27.49,tv:39.99,all:52.49,sim:9,f:24},
+  {n:'Operador C',net:24.99,tv:37.49,all:49.99,sim:10,f:12,pr:{m:3,off:15,t:'-15 €/mês nos primeiros 3 meses'}},
+  {n:'Operador D',net:31.99,tv:44.99,all:57.99,sim:7,f:24,pr:{m:12,off:5,t:'-5 €/mês durante 12 meses'}},
+  {n:'Operador E',net:22.99,tv:36.99,all:51.99,sim:11,f:0},
+  {n:'Operador F',net:28.99,tv:41.49,all:53.99,sim:8,f:24,pr:{m:1,off:41.49,t:'1.º mês grátis'}}
+];
+let tt='tv';
+function telecom(){
+  const sims=tt==='all'?Math.max(1,Math.round(v('t_sim'))):0,now=v('t_now'),on=$('t_pr').checked;
+  const rows=PACK.map(o=>{const base=o[tt]+(sims>1?(sims-1)*o.sim:0),off=on&&o.pr?Math.min(o.pr.off,base)*o.pr.m:0,a=base*12-off;
+    return{n:o.n,a,t:off?o.pr.t:'',d:`${o.f?`Fidelização de ${o.f} meses`:'Sem fidelização'} · depois ${eur.format(base)}/mês`}}).sort((x,y)=>x.a-y.a);
+  const best=rows[0],worst=rows[rows.length-1],ref=now?now*12:worst.a;
+  SAV.telecom=ref-best.a;$('t_sum').innerHTML=head(ref-best.a,`O mais barato: ${esc(best.n)}, ${eur.format(best.a/12)}/mês`,now?`Comparado com o que pagas hoje (${eur.format(now)}/mês).`:'Comparado com o pacote mais caro. Diz-nos quanto pagas hoje e fazemos as contas à tua poupança real.');
+  $('t_list').innerHTML=rows.map((r,i)=>row(i,{...r,g:'Quero este!',v:eur.format(r.a/12),s:'Por mês no 1.º ano',b:badge(ref-r.a),w:best.a/r.a*100})).join('');
+}
+segs('ft',t=>{tt=t;$('t_siml').classList.toggle('hide',t!=='all')});
+
+/* ===== SEGURO AUTOMÓVEL (exemplo) ===== */
+const SEG=[
+  {n:'Seguradora A',b:195,r:.021,pr:{pct:15,t:'-15% se contratares online'}},
+  {n:'Seguradora B',b:178,r:.024},
+  {n:'Seguradora C',b:212,r:.018,pr:{pct:8.33,t:'1 mês oferecido no 1.º ano'}},
+  {n:'Seguradora D',b:169,r:.026},
+  {n:'Seguradora E',b:230,r:.017,pr:{pct:10,t:'-10% com seguro da casa na mesma seguradora'}},
+  {n:'Seguradora F',b:186,r:.023},
+  {n:'Seguradora G',b:205,r:.020,pr:{pct:12,t:'Campanha: -12% para condutores sem acidentes'}},
+  {n:'Seguradora H',b:240,r:.016}
+];
+let gt='ter';
+function seguro(){
+  const age=v('g_age'),carta=v('g_carta'),val=v('g_val'),now=v('g_now'),on=$('g_pr').checked;
+  const fa=age<25?1.7:age<30?1.25:age>70?1.3:1,fc=carta<2?1.4:carta<5?1.15:1;
+  const rows=SEG.map(o=>{let a=o.b*fa*fc+(gt==='dp'?val*o.r:0);const off=on&&o.pr?a*o.pr.pct/100:0;a-=off;
+    return{n:o.n,a,t:off?o.pr.t:'',d:`${gt==='dp'?'Danos próprios':'Contra terceiros'} · ${eur.format(a/12)}/mês`}}).sort((x,y)=>x.a-y.a);
+  const best=rows[0],worst=rows[rows.length-1],ref=now||worst.a;
+  SAV.seguro=ref-best.a;$('g_sum').innerHTML=head(ref-best.a,`A mais barata: ${esc(best.n)}, ${eur.format(best.a)}/ano`,now?`Comparado com o que pagas hoje (${eur.format(now)}/ano).`:'Comparado com a seguradora mais cara. Diz-nos quanto pagas hoje e fazemos as contas à tua poupança real.');
+  $('g_list').innerHTML=rows.map((r,i)=>row(i,{...r,g:'Pedir simulação',v:eur.format(r.a),s:'Por ano',b:badge(ref-r.a),w:best.a/r.a*100})).join('');
+}
+segs('fg',t=>{gt=t;$('g_vall').classList.toggle('hide',t!=='dp')});
+
+/* ===== SUPERMERCADO (exemplo) ===== */
+const SUPER=[
+  {n:'Supermercado A',i:1.00,pr:{pct:2,t:'Cartão de cliente: -2% em talão'}},
+  {n:'Supermercado B',i:.94},
+  {n:'Supermercado C',i:1.06,pr:{pct:5,t:'Cartão de cliente: -5% em talão'}},
+  {n:'Supermercado D',i:.91},
+  {n:'Supermercado E',i:.98,pr:{pct:3,t:'Cartão de cliente: -3% em talão'}},
+  {n:'Supermercado F',i:1.03,pr:{pct:4,t:'Cartão de cliente: -4% em talão'}}
+];
+const PROD=[ // c: categoria, n: produto, u: embalagem, b: preço médio, s: carrinho da semana, k: só o básico
+ ['Mercearia','Arroz agulha','1 kg',1.29,1,1],['Mercearia','Massa esparguete','500 g',0.89,2,1],['Mercearia','Azeite virgem extra','1 L',8.49,1,0],
+ ['Mercearia','Açúcar branco','1 kg',1.09,0,0],['Mercearia','Café moído','250 g',3.49,1,0],['Mercearia','Atum em óleo','pack 3 latas',3.29,1,1],
+ ['Lacticínios e ovos','Leite meio-gordo','1 L',0.85,6,4],['Lacticínios e ovos','Ovos classe M','dúzia',2.79,1,1],['Lacticínios e ovos','Iogurtes naturais','pack 4',1.59,2,1],
+ ['Lacticínios e ovos','Queijo flamengo fatiado','200 g',2.19,1,1],['Lacticínios e ovos','Manteiga','250 g',2.69,0,0],
+ ['Talho e peixaria','Frango inteiro','1 kg',3.49,1,1],['Talho e peixaria','Carne picada de vaca','500 g',4.29,1,0],['Talho e peixaria','Pescada congelada','1 kg',6.99,1,0],['Talho e peixaria','Fiambre fatiado','200 g',1.99,1,0],
+ ['Fruta e legumes','Bananas','1 kg',1.39,1,1],['Fruta e legumes','Maçãs','1 kg',1.79,1,1],['Fruta e legumes','Batatas','2 kg',2.49,1,1],
+ ['Fruta e legumes','Cebolas','1 kg',1.29,1,0],['Fruta e legumes','Tomate','1 kg',2.29,1,0],
+ ['Padaria','Pão de forma','500 g',1.49,1,1],
+ ['Bebidas','Água','pack 6 × 1,5 L',1.79,2,1],['Bebidas','Sumo de laranja','1 L',1.69,1,0],
+ ['Casa e higiene','Detergente da roupa','40 doses',8.99,0,0],['Casa e higiene','Papel higiénico','12 rolos',4.49,1,0],['Casa e higiene','Gel de banho','750 ml',2.49,0,0]
+].map(([c,n,u,b,sm,k])=>({c,n,u,b,sm,k}));
+const r2=rng(2026);
+const PRECO=SUPER.map(sh=>PROD.map(p=>+(p.b*sh.i*(0.9+r2()*0.2)).toFixed(2)));
+let qty=PROD.map(()=>0);
+function itemsHTML(){
+  let cat='';
+  $('m_items').innerHTML=PROD.map((p,j)=>{const h=p.c!==cat?`<div class="cat">${esc(p.c)}</div>`:'';cat=p.c;
+    return h+`<div class="it${qty[j]?' on':''}"><span>${esc(p.n)}<small>${esc(p.u)}</small></span><div class="qty"><button type="button" data-j="${j}" data-d="-1" aria-label="Menos ${esc(p.n)}">−</button><output>${qty[j]}</output><button type="button" data-j="${j}" data-d="1" aria-label="Mais ${esc(p.n)}">+</button></div></div>`}).join('');
+}
+$('m_items').addEventListener('click',e=>{const b=e.target.closest('button[data-j]');if(!b)return;const j=+b.dataset.j;qty[j]=Math.max(0,Math.min(30,qty[j]+ +b.dataset.d));
+  const it=b.closest('.it');it.querySelector('output').textContent=qty[j];it.classList.toggle('on',qty[j]>0);
+  run()});
+$('m_cur').innerHTML=SUPER.map((s,i)=>`<option value="${i}">${esc(s.n)}</option>`).join('');
+itemsHTML();
+function supermercado(){
+  const on=$('m_pr').checked,ci=+$('m_cur').value||0,x=52/12,items=qty.reduce((a,q)=>a+(q>0),0);
+  if(!items){SAV.super=0;$('m_sum').innerHTML='<p>O teu carrinho ainda está vazio. Carrega no + dos produtos que compras numa semana.</p>';$('m_list').innerHTML='';return}
+  const tot=SUPER.map((sh,i)=>{const raw=PROD.reduce((a,p,j)=>a+qty[j]*PRECO[i][j],0);return raw*(1-(on&&sh.pr?sh.pr.pct/100:0))});
+  const wins=SUPER.map(()=>0);PROD.forEach((p,j)=>{if(!qty[j])return;let m=0;PRECO.forEach((pp,i)=>{if(pp[j]<PRECO[m][j])m=i});wins[m]++});
+  const mix=PROD.reduce((a,p,j)=>a+qty[j]*Math.min(...PRECO.map(pp=>pp[j])),0);
+  const cur=tot[ci];
+  const rows=SUPER.map((sh,i)=>({n:sh.n,c:tot[i],me:i===ci,t:on&&sh.pr?sh.pr.t:'',d:`Mais barato em ${wins[i]} de ${items} produtos${i===ci?' · é onde vais hoje':''}`})).sort((a,b)=>a.c-b.c);
+  const best=rows[0];
+  SAV.super=(cur-best.c)*52;$('m_sum').innerHTML=head((cur-best.c)*52,`O mais barato: ${esc(best.n)}, ${eur.format(best.c)} por semana`,`Comparado com o mesmo carrinho no ${esc(SUPER[ci].n)} (${eur.format(cur)} por semana), contando com uma ida às compras por semana. Se comprasses cada produto onde é mais barato, pagavas ${eur.format(mix)}, mas isso dá voltas.`);
+  $('m_list').innerHTML=rows.map((r,i)=>row(i,{...r,v:eur.format(r.c),s:'Por semana',b:r.me?'<span class="save eq">É onde vais hoje</span>':badge((cur-r.c)*52),w:best.c/r.c*100})).join('');
+}
+
+
+/* ===== GUARDAR DADOS (fica só neste dispositivo) ===== */
+const KEY='contas-certas-v1';
+let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){store={}}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));return true}catch(e){return false}};
+function snap(f){const fm=$(f),o={v:{}};
+  fm.querySelectorAll('input[id],select[id]').forEach(el=>o.v[el.id]=el.type==='checkbox'?el.checked:el.value);
+  const b=fm.querySelector('.seg button[aria-pressed=true]');if(b)o.seg=b.dataset.t;
+  if(f==='fm')o.qty=qty.slice();return o}
+function keepUI(f){const k=document.querySelector(`.keep[data-f="${f}"]`),on=!!store[f];
+  k.querySelector('.kb').classList.toggle('ok',on);k.querySelector('.kb').textContent=on?'Guardado ✓':'Guardar para a próxima vez';
+  k.querySelector('.ks').innerHTML=on?'Fica só neste dispositivo e vamos atualizando enquanto mexes. <button type="button" class="kc">Apagar</button>':''}
+document.querySelectorAll('.keep').forEach(k=>{const f=k.dataset.f;
+  k.querySelector('.kb').addEventListener('click',()=>{store[f]=snap(f);if(!persist()){k.querySelector('.ks').textContent='Este navegador não deixa guardar.';return}keepUI(f)});
+  k.addEventListener('click',e=>{if(e.target.classList.contains('kc')){delete store[f];persist();keepUI(f)}});});
+function autosave(){let ch=false;Object.keys(store).forEach(f=>{if($(f)){store[f]=snap(f);ch=true}});if(ch)persist()}
+function restore(){Object.entries(store).forEach(([f,o])=>{const fm=$(f);if(!fm||!o)return;
+  if(o.seg){const b=fm.querySelector(`.seg button[data-t="${o.seg}"]`);if(b)b.click()}
+  Object.entries(o.v||{}).forEach(([id,val])=>{const el=$(id);if(!el||!fm.contains(el))return;if(el.type==='checkbox')el.checked=!!val;else el.value=val});
+  if(f==='fm'&&Array.isArray(o.qty)&&o.qty.length===qty.length){qty=o.qty.map(x=>Math.max(0,Math.min(30,+x||0)));itemsHTML()}
+  keepUI(f);if(FORM2V[f])markUsed(FORM2V[f])})}
+
+
+/* ===== RAIO-X: soma da poupança dos simuladores usados ===== */
+const SAV={};
+const FORM2V={fe:'energia',fc:'credito',ff:'combustivel',fs:'solar',fv:'eletrico',ft:'telecom',fg:'seguro',fm:'super'};
+const VNAME={energia:['Luz e gás','yel'],telecom:['Internet e TV','lil'],solar:['Painéis solares','sky'],super:['Supermercado','mint'],combustivel:['Combustível','org'],eletrico:['Carro elétrico','lime'],seguro:['Seguro do carro','cor'],credito:['Crédito','pink']};
+const used=new Set(); // só conta o que mexeste nesta visita ou guardaste
+const markUsed=v=>used.add(v);
+Object.entries(FORM2V).forEach(([f,vv])=>{const fm=$(f);['input','change'].forEach(ev=>fm.addEventListener(ev,()=>markUsed(vv)));fm.addEventListener('click',e=>{if(e.target.closest('.seg button,.qty button'))markUsed(vv)})});
+function raiox(){
+  const vs=Object.keys(VNAME).filter(k=>used.has(k)&&SAV[k]>0.5);
+  let car='';if(vs.includes('combustivel')&&vs.includes('eletrico')){const drop=SAV.combustivel>=SAV.eletrico?'eletrico':'combustivel';vs.splice(vs.indexOf(drop),1);car=`Contámos só ${drop==='eletrico'?'o combustível':'o carro elétrico'}, porque as duas poupanças são para o mesmo carro.`}
+  const tot=vs.reduce((a,k)=>a+SAV[k],0);
+  if(!vs.length){document.querySelectorAll('.card .cs').forEach(c=>c.textContent='');$('rx').innerHTML=`<div><h3>O teu raio-X</h3><div class="tot">0 €<span> /ano</span></div></div><p style="grid-column:auto">Escolhe um simulador aqui em baixo. Vamos somando aqui tudo o que dá para poupares.</p>`;return}
+  document.querySelectorAll('.card').forEach(c=>{const k=c.dataset.v;c.querySelector('.cs').textContent=vs.includes(k)?`Poupas ${eur.format(SAV[k])}/ano`:''});
+  $('rx').innerHTML=`<div><h3>O teu raio-X: dá para poupar</h3><div class="tot">${eur.format(tot)}<span> /ano</span></div><b class="pm">ou seja, ${eur.format(tot/12)} por mês</b></div><ul>${vs.map(k=>`<li><a href="#${k}" style="--c:var(--${VNAME[k][1]})"><i></i>${VNAME[k][0]} <b>${eur.format(SAV[k])}</b></a></li>`).join('')}</ul>${car?`<p>${car}</p>`:''}`;
+}
+
+/* ===== PALAVRAS DIFÍCEIS ===== */
+const GLOS={
+ kwh:['kWh','A unidade da energia que gastas. Um ciclo da máquina de lavar gasta mais ou menos 1 kWh.'],
+ kva:['Potência (kVA)','Quantos aparelhos podes ter ligados ao mesmo tempo sem o quadro ir abaixo. Quanto mais alta, mais pagas por dia, mesmo sem gastar nada.'],
+ dual:['Luz + gás','Ter a luz e o gás no mesmo comercializador. Muitas vezes dá direito a desconto.'],
+ euribor:['Euribor','A taxa a que os bancos emprestam dinheiro uns aos outros. Sobe e desce, e a tua prestação vai atrás.'],
+ spread:['Spread','A margem que o banco soma à Euribor. É o lucro do banco, e é aqui que dá para negociar.'],
+ tan:['TAN','A taxa de juro do empréstimo, sem contar com seguros e comissões.'],
+ taeg:['TAEG','O custo total do crédito numa só percentagem: juros, comissões e seguros. É esta que deves comparar entre bancos.'],
+ gpl:['GPL Auto','Gás usado como combustível em carros preparados para isso. É mais barato por litro, mas o carro gasta mais litros.'],
+ simples:['Combustível simples','O combustível sem aditivos extra. Todos os postos são obrigados a tê-lo e, para o dia a dia, serve perfeitamente.'],
+ kwp:['kWp','A potência máxima dos painéis. Em Portugal, cada kWp produz mais ou menos entre 1400 e 1650 kWh por ano, conforme a zona.'],
+ autoconsumo:['Autoconsumo','Gastar em casa a energia que os teus painéis produzem. O que sobra pode ser vendido à rede, mas por muito menos.'],
+ kwh100:['kWh/100 km','Quanta energia o elétrico gasta para andar 100 km. É o «litros aos 100» dos carros elétricos.'],
+ bihorario:['Bi-horário','Tarifário em que a luz é mais barata à noite (horas de vazio) e mais cara durante o dia.'],
+ mobie:['Mobi.E','A rede pública de carregamento de carros elétricos em Portugal. Tens vários operadores, cada um com o seu preço.'],
+ fidelizacao:['Fidelização','O tempo que ficas preso ao operador. Se saíres antes, pagas uma penalização.'],
+ promo:['Preço depois da promoção','O valor que passas a pagar quando acabam os descontos de entrada. É este que conta a longo prazo.'],
+ terceiros:['Contra terceiros','O mínimo obrigatório. Paga os estragos que fizeres aos outros, mas não os do teu carro.'],
+ danos:['Danos próprios','Também paga os estragos no teu carro, mesmo que a culpa seja tua. Faz mais sentido em carros novos ou caros.'],
+ sinistro:['Sinistro','Qualquer acidente ou estrago que comunicaste à seguradora.'],
+ cartao:['Cartão de cliente','O cartão do supermercado que te dá desconto no talão ou saldo para a próxima compra.'],
+ porkg:['Preço por quilo','O preço do produto se comprasses 1 kg (ou 1 L). Vem na etiqueta da prateleira e é a melhor forma de comparar embalagens diferentes.']
+};
+document.querySelectorAll('.gl').forEach(g=>{
+  g.innerHTML='<span>Não percebes alguma palavra?</span>'+g.dataset.t.split(',').map(k=>`<button type="button" data-k="${k}" aria-expanded="false">${esc(GLOS[k][0])} ?</button>`).join('')+'<div class="gx hide" role="note"></div>';
+  g.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const open=b.getAttribute('aria-expanded')==='true';
+    g.querySelectorAll('button[data-k]').forEach(x=>x.setAttribute('aria-expanded','false'));const box=g.querySelector('.gx');
+    if(open){box.classList.add('hide');return}
+    b.setAttribute('aria-expanded','true');const [t,d]=GLOS[b.dataset.k];box.innerHTML=`<b>${esc(t)}:</b> ${esc(d)}`;box.classList.remove('hide')});
+});
+
+/* ===== BOTÕES DE AÇÃO (ainda de teste) ===== */
+let tt0;
+document.addEventListener('click',e=>{const b=e.target.closest('.go');if(!b)return;
+  const t=$('toast');t.textContent=`Em breve: o botão «${b.dataset.l}» vai levar-te diretamente a ${b.dataset.n}.`;t.classList.add('on');clearTimeout(tt0);tt0=setTimeout(()=>t.classList.remove('on'),3200)});
+
+/* ===== GERAL ===== */
+let ready=false;
+const run=()=>{energia();credito();combustivel();solar();eletrico();telecom();seguro();supermercado();raiox();if(ready)autosave()};
+document.querySelectorAll('form').forEach(f=>{f.addEventListener('input',run);f.addEventListener('change',run);f.addEventListener('submit',e=>e.preventDefault())});
+const views=['inicio','energia','credito','combustivel','solar','eletrico','telecom','seguro','super'];
+function route(){const h=location.hash.slice(1),cur=views.includes(h)?h:'inicio';
+  views.forEach(x=>$('v-'+x).classList.toggle('on',x===cur));
+  document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===cur));
+  document.querySelectorAll('.dd').forEach(d=>{const a=d.querySelector(`a[data-v="${cur}"]`);d.classList.toggle('cur',!!a);
+    d.style.setProperty('--c',a?a.style.getPropertyValue('--c'):'');d.querySelector('.dt em').textContent=a?a.querySelector('span').firstChild.textContent:''});
+  closeDD();}
+function closeDD(except){document.querySelectorAll('.dd').forEach(d=>{if(d===except)return;d.querySelector('.dl').hidden=true;d.querySelector('.dt').setAttribute('aria-expanded','false')})}
+document.querySelectorAll('.dd').forEach(d=>{const b=d.querySelector('.dt'),l=d.querySelector('.dl');
+  b.addEventListener('click',()=>{const open=l.hidden;closeDD(d);l.hidden=!open;b.setAttribute('aria-expanded',open);if(open)l.querySelector('a').focus()});});
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeDD()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.querySelector('.dt[aria-expanded=true]');closeDD();if(o)o.focus()}});
+window.addEventListener('hashchange',()=>{route();const t=$('v-'+(location.hash.slice(1)||'inicio'));if(t&&location.hash)t.closest('main').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+if(location.hash&&location.hash!=='#inicio'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash='inicio'}}
+route();restore();ready=true;run();
+}
+</script>
+</body>
+</html>
