@@ -1,4 +1,4 @@
-# Contas Certas
+# Tostão Esperto
 
 A dica de amigo para pagares menos nas contas da casa, do carro e do dia a dia, em Portugal.
 
