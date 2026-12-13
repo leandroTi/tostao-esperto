@@ -141,6 +141,8 @@ main{border-top:3px solid var(--ink)}
 .gl .gx b{font-family:Fredoka,sans-serif}
 .go{font:600 14px Fredoka,sans-serif;min-height:38px;margin-top:6px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:var(--acc);color:#1d1d1b;cursor:pointer;box-shadow:2px 2px 0 var(--ink);white-space:nowrap}
 .go:active{transform:translate(2px,2px);box-shadow:none}
+a.go{display:inline-flex;align-items:center;text-decoration:none}
+#f_geo{margin:-4px 0 14px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;max-width:min(92vw,440px);z-index:9;transition:opacity .2s,transform .2s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .dica{margin-top:22px;background:var(--acc);color:#1d1d1b;border:2.5px solid var(--ink);border-radius:18px;padding:14px 18px;transform:rotate(-1deg);box-shadow:4px 4px 0 var(--ink)}
@@ -271,15 +273,15 @@ ol.rank .v small{display:block;font:600 14px Nunito,sans-serif;color:var(--mute)
       <h2>Onde se atesta <u>mais barato?</u></h2>
       <p class="lead">Escolhe onde estás e até onde estás disposto a ir. Mostramos os postos por perto, do mais baratinho para cima.</p>
       <form class="f" id="ff">
-        <label>Onde estás<small>Nesta versão de teste: Lisboa, Porto, Braga, Coimbra, Leiria, Aveiro, Viseu, Setúbal, Évora ou Faro</small>
+        <label>Onde estás<small>Escreve o teu concelho ou localidade, em qualquer ponto do país</small>
           <input id="f_loc" list="locs" value="Lisboa" autocomplete="off"></label>
         <datalist id="locs"></datalist>
+        <button type="button" class="kb" id="f_geo">📍 Usar a minha localização</button>
         <div class="pair">
           <label>Até onde vais<select id="f_r"><option value="5">5 km</option><option value="10" selected>10 km</option><option value="20">20 km</option><option value="30">30 km</option></select></label>
           <label>O teu combustível<select id="f_t"><option value="g">Gasóleo simples</option><option value="e">Gasolina 95 simples</option><option value="p">GPL auto</option></select></label>
         </div>
         <div class="pair"><label>Quantos litros pões de cada vez<input id="f_l" type="number" inputmode="decimal" min="0" value="50"></label><label>Quantas vezes atestas por mês<input id="f_n" type="number" inputmode="decimal" min="0" step="0.5" value="2"></label></div>
-        <label class="ck"><input type="checkbox" id="f_pr" checked>Contar com descontos de cartões e campanhas</label>
         <div class="gl" data-t="gpl,simples"></div>
         <div class="keep" data-f="ff"><button type="button" class="kb">Guardar para a próxima vez</button><span class="ks"></span></div>
       </form>
@@ -288,7 +290,7 @@ ol.rank .v small{display:block;font:600 14px Nunito,sans-serif;color:var(--mute)
     <div class="out" aria-live="polite">
       <div class="sum" id="f_sum"></div>
       <ol class="rank" id="f_list"></ol>
-      <p class="src">Na versão a sério, os preços vêm do portal da DGEG, atualizados várias vezes por dia.</p>
+      <p class="src">Preços oficiais do portal da DGEG (Direção-Geral de Energia e Geologia), lidos no momento em que abres a página. São os preços afixados na bomba, sem descontos de cartões ou aplicações.</p>
     </div>
   </div>
 </section>
@@ -475,16 +477,7 @@ const BANCOS=[ // s: spread habitação %, pes / auto: TAN %
   {n:'Banco G',s:1.30,pes:7.9,auto:6.2,pr:{bs:.50,bt:.8,t:'Campanha: spread -0,50 p.p. com pacote de produtos'}},{n:'Banco H',s:.90,pes:12.0,auto:8.8}
 ];
 const LOCS={Lisboa:[38.7223,-9.1393],Porto:[41.1579,-8.6291],Braga:[41.5454,-8.4265],Coimbra:[40.2033,-8.4103],Leiria:[39.7436,-8.8071],Aveiro:[40.6405,-8.6538],Viseu:[40.6566,-7.9125],'Setúbal':[38.5244,-8.8882],'Évora':[38.5714,-7.9135],Faro:[37.0194,-7.9304]};
-const NOMES=['Posto Avenida','Posto da Rotunda','Posto Central','Posto do Hipermercado','Posto da Estação','Posto Norte','Posto Sul','Posto da Variante','Posto Económico','Posto do Parque','Posto da Ponte','Posto Industrial','Posto Nascente','Posto Poente','Posto da Feira','Posto do Largo'];
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const DESC={Avenida:{c:.10,t:'-10 cênt./litro com cartão de cliente'},Central:{c:.06,t:'-6 cênt./litro com a aplicação da marca'},Norte:{c:.12,t:'Campanha: -12 cênt./litro ao fim de semana'},Estação:{c:.05,t:'-5 cênt./litro ao pagar com cartão parceiro'}};
-const POSTOS=[];
-Object.entries(LOCS).forEach(([loc,[la,lo]],i)=>{const r=rng(i*97+13);NOMES.forEach((nm,j)=>{
-  const dk=Math.sqrt(r())*32,ang=r()*Math.PI*2,cheap=nm.includes('Hiper')||nm.includes('Económico')?-.07:0;
-  const dk2=Object.keys(DESC).find(k=>nm.includes(k));POSTOS.push({pr:dk2?DESC[dk2]:null,n:nm,la:la+dk*Math.sin(ang)/111,lo:lo+dk*Math.cos(ang)/(111*Math.cos(la*Math.PI/180)),
-    g:+(1.78+r()*.16+cheap).toFixed(3),e:+(1.83+r()*.17+cheap).toFixed(3),p:r()<.6?+(.92+r()*.14+cheap/2).toFixed(3):null});
-})});
-$('locs').innerHTML=Object.keys(LOCS).map(l=>`<option value="${esc(l)}">`).join('');
 
 /* ===== LUZ E GÁS ===== */
 let et='luz';
@@ -533,15 +526,34 @@ $('fc').querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()
 /* ===== COMBUSTÍVEL ===== */
 const hav=(a,b,c,d)=>{const R=6371,t=x=>x*Math.PI/180,dl=t(c-a),dn=t(d-b),h=Math.sin(dl/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toLowerCase();
+const FID={g:2101,e:3201,p:1120},FUEL={},PL={},MY='A minha localização';let geo=null,plOK=false;
+const pnum=s=>parseFloat(String(s).replace(/[^\d,]/g,'').replace(',','.'));
+const ddm=s=>s?`${s.slice(8,10)}/${s.slice(5,7)}`:'';
+function addPlaces(L){if(plOK)return;plOK=true;const add=(nm,p)=>{if(!nm)return;const k=norm(nm);const o=PL[k]||(PL[k]={n:nm,la:0,lo:0,c:0});o.la+=p.la;o.lo+=p.lo;o.c++};
+  const mu=new Set();L.forEach(p=>{add(p.mu,p);add(p.lo2,p);if(p.mu)mu.add(p.mu)});
+  $('locs').innerHTML=[...mu].sort((x,y)=>x.localeCompare(y,'pt')).map(l=>`<option value="${esc(l)}">`).join('')}
+function loadFuel(t){if(FUEL[t])return;FUEL[t]='loading';
+  fetch(`https://precoscombustiveis.dgeg.gov.pt/api/PrecoComb/PesquisarPostos?idsTiposComb=${FID[t]}&qtdPorPagina=5000&pagina=1`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+    const L=(j.resultado||[]).map(p=>({n:p.Nome,m:p.Marca||'',a:[p.Morada,p.Localidade].filter(Boolean).join(', '),mu:p.Municipio,lo2:p.Localidade,la:+p.Latitude,lo:+p.Longitude,pr:pnum(p.Preco),dt:p.DataAtualizacao})).filter(p=>p.pr>0&&isFinite(p.la)&&isFinite(p.lo)&&p.la);
+    if(!L.length)throw 0;FUEL[t]=L;addPlaces(L);combustivel();raiox()}).catch(()=>{FUEL[t]='err';combustivel()})}
+$('f_geo').addEventListener('click',()=>{const b=$('f_geo');if(!navigator.geolocation){b.textContent='📍 O teu navegador não deixa saber a localização';return}
+  b.textContent='📍 A procurar onde estás…';navigator.geolocation.getCurrentPosition(p=>{geo=[p.coords.latitude,p.coords.longitude];$('f_loc').value=MY;b.textContent='📍 Usar a minha localização';markUsed('combustivel');run()},
+  ()=>{b.textContent='📍 Não deu para saber onde estás. Escreve a localidade.'},{timeout:15000,maximumAge:600000})});
+document.addEventListener('click',e=>{if(e.target.id!=='f_retry')return;Object.keys(FUEL).forEach(k=>{if(FUEL[k]==='err')delete FUEL[k]});combustivel()});
 function combustivel(){
-  const q=norm($('f_loc').value),key=Object.keys(LOCS).find(k=>norm(k)===q),R=+$('f_r').value,t=$('f_t').value,L=v('f_l'),fx=v('f_n');
-  if(!key){SAV.combustivel=0;$('f_sum').innerHTML='<p>Escolhe uma localidade da lista.</p>';$('f_list').innerHTML='<li class="empty">Nesta versão de teste só temos as 10 localidades da lista.</li>';return}
-  const [la,lo]=LOCS[key];
-  const rows=POSTOS.filter(p=>p[t]!=null).map(p=>{const d=p.pr&&$('f_pr').checked?p.pr:null;return{...p,dist:hav(la,lo,p.la,p.lo),base:p[t],pr:+(p[t]-(d?d.c:0)).toFixed(3),pt:d?d.t:''}}).filter(p=>p.dist<=R).sort((x,y)=>x.pr-y.pr||x.dist-y.dist);
-  if(!rows.length){SAV.combustivel=0;$('f_sum').innerHTML='<p>Nenhum posto por aqui.</p>';$('f_list').innerHTML='<li class="empty">Experimenta ir um bocadinho mais longe.</li>';return}
-  const best=rows[0],worst=rows[rows.length-1];
-  SAV.combustivel=(worst.pr-best.pr)*L*fx*12;$('f_sum').innerHTML=`${save2((worst.pr-best.pr)*L*fx*12)}<p>O mais baratinho: ${esc(best.n)}, ${eur3.format(best.pr)}/litro · ${rows.length} postos até ${R} km</p><p class="ref">Comparado com o posto mais caro deste raio, com ${km1.format(L)} L de cada vez e ${km1.format(fx)} vezes por mês.</p>`;
-  $('f_list').innerHTML=rows.map((r,i)=>`<li><span class="n">${i+1}</span><span class="nm">${esc(r.n)}<span class="d">A ${km1.format(r.dist)} km${r.pt?` · na bomba ${eur3.format(r.base)}`:''}</span>${r.pt?`<span class="tag">${esc(r.pt)}</span>`:''}</span><span class="v">${eur3.format(r.pr)}<small>${L?eur.format(r.pr*L)+' o depósito':''}</small>${r===worst?'<span class=\"save eq\">O mais caro do raio</span>':badge((worst.pr-r.pr)*L*fx*12)}${go(r.n,'Levar-me lá')}</span><div class="mt"><span style="width:${(worst.pr-r.pr)/((worst.pr-best.pr)||1)*100}%"></span></div></li>`).join('');
+  const q=norm($('f_loc').value),R=+$('f_r').value,t=$('f_t').value,L=v('f_l'),fx=v('f_n'),D=FUEL[t];
+  const msg=(a,b)=>{SAV.combustivel=0;$('f_sum').innerHTML=`<p>${a}</p>`;$('f_list').innerHTML=`<li class="empty">${b}</li>`};
+  if(!D){if(location.hash==='#combustivel'||store.ff||used.has('combustivel'))loadFuel(t);return msg('A ir buscar os preços de hoje…','A ler os preços oficiais de todos os postos do país.')}
+  if(D==='loading')return msg('A ir buscar os preços de hoje…','A ler os preços oficiais de todos os postos do país.');
+  if(D==='err')return msg('Não conseguimos falar com o portal da DGEG.','Pode estar em baixo por uns minutos. <button type="button" class="kb" id="f_retry">Tentar outra vez</button>');
+  let c=null;if(q===norm(MY)){if(geo)c=geo}else{const p=PL[q];if(p)c=[p.la/p.c,p.lo/p.c]}
+  if(!c)return msg(q===norm(MY)?'Carrega outra vez em «Usar a minha localização».':'Não encontrámos essa localidade.','Escreve o nome do teu concelho ou localidade (por exemplo: Sintra, Gaia, Albufeira) ou usa a tua localização.');
+  const rows=D.map(p=>({...p,dist:hav(c[0],c[1],p.la,p.lo)})).filter(p=>p.dist<=R).sort((x,y)=>x.pr-y.pr||x.dist-y.dist);
+  if(!rows.length)return msg('Nenhum posto por aqui.','Experimenta ir um bocadinho mais longe.');
+  const best=rows[0],worst=rows[rows.length-1],avg=rows.reduce((a,r)=>a+r.pr,0)/rows.length,yr=x=>x*L*fx*12,N=25;
+  SAV.combustivel=Math.max(0,yr(avg-best.pr));
+  $('f_sum').innerHTML=`${save2(yr(avg-best.pr))}<p>O mais baratinho: ${esc(best.n)}, ${eur3.format(best.pr)}/litro · ${rows.length} postos até ${R} km</p><p class="ref">Comparado com o preço médio dos postos deste raio (${eur3.format(avg)}/litro), com ${km1.format(L)} L de cada vez e ${km1.format(fx)} vezes por mês. O mais caro do raio está a ${eur3.format(worst.pr)}/litro.</p>`;
+  $('f_list').innerHTML=rows.slice(0,N).map((r,i)=>`<li><span class="n">${i+1}</span><span class="nm">${esc(r.n)}<span class="d">${r.m?esc(r.m)+' · ':''}A ${km1.format(r.dist)} km · ${esc(r.a)}${r.dt?` · preço de ${ddm(r.dt)}`:''}</span></span><span class="v">${eur3.format(r.pr)}<small>${L?eur.format(r.pr*L)+' o depósito':''}</small>${badge(yr(avg-r.pr))}<a class="go" href="https://www.google.com/maps/dir/?api=1&destination=${r.la},${r.lo}" target="_blank" rel="noopener">Levar-me lá</a></span><div class="mt"><span style="width:${(worst.pr-r.pr)/((worst.pr-best.pr)||1)*100}%"></span></div></li>`).join('')+(rows.length>N?`<li class="empty">E mais ${rows.length-N} postos mais caros neste raio.</li>`:'');
 }
 
 
@@ -758,7 +770,7 @@ document.querySelectorAll('.gl').forEach(g=>{
 
 /* ===== BOTÕES DE AÇÃO (ainda de teste) ===== */
 let tt0;
-document.addEventListener('click',e=>{const b=e.target.closest('.go');if(!b)return;
+document.addEventListener('click',e=>{const b=e.target.closest('.go');if(!b||b.tagName==='A')return;
   const t=$('toast');t.textContent=`Em breve: o botão «${b.dataset.l}» vai levar-te diretamente a ${b.dataset.n}.`;t.classList.add('on');clearTimeout(tt0);tt0=setTimeout(()=>t.classList.remove('on'),3200)});
 
 /* ===== GERAL ===== */
@@ -777,7 +789,7 @@ document.querySelectorAll('.dd').forEach(d=>{const b=d.querySelector('.dt'),l=d.
   b.addEventListener('click',()=>{const open=l.hidden;closeDD(d);l.hidden=!open;b.setAttribute('aria-expanded',open);if(open)l.querySelector('a').focus()});});
 document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeDD()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.querySelector('.dt[aria-expanded=true]');closeDD();if(o)o.focus()}});
-window.addEventListener('hashchange',()=>{route();const t=$('v-'+(location.hash.slice(1)||'inicio'));if(t&&location.hash)t.closest('main').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+window.addEventListener('hashchange',()=>{route();if(location.hash==='#combustivel')combustivel();const t=$('v-'+(location.hash.slice(1)||'inicio'));if(t&&location.hash)t.closest('main').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 if(location.hash&&location.hash!=='#inicio'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash='inicio'}}
 route();restore();ready=true;run();
 }
