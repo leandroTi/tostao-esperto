@@ -109,6 +109,13 @@ main{border-top:3px solid var(--ink)}
 .seg button{font:600 17px Fredoka,sans-serif;min-height:46px;padding:0 18px;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--acc);color:#1d1d1b}
 .hide{display:none!important}
+.fatura{border:2.5px dashed var(--ink);border-radius:16px;padding:14px 16px;margin-bottom:18px;background:var(--card)}
+.fatura .ft{font:600 17px Fredoka,sans-serif;margin:0 0 10px}
+.fatura input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.fatura .fbtn{display:inline-flex!important;align-items:center;cursor:pointer}
+.fatura input[type=file]:focus-visible+.fbtn{outline:3px solid var(--ink);outline-offset:3px}
+.fatura small{display:block;margin-top:6px;color:var(--mute);font-size:14px}
+#e_fres p{margin:10px 0 0;font-size:15px}#e_fres .ok{color:var(--sea);font-weight:700}#e_fres .er{color:var(--red);font-weight:700}
 .ck{display:flex!important;align-items:center;gap:12px!important;min-height:48px;font-weight:600!important}
 .ck input{width:24px!important;height:24px;min-height:0!important;accent-color:var(--sea)}
 .items{display:grid;gap:0;border:2.5px solid var(--ink);border-radius:16px;background:var(--card);max-height:420px;overflow-y:auto}
@@ -208,6 +215,12 @@ ol.rank .v small{display:block;font:600 14px Nunito,sans-serif;color:var(--mute)
       <h2>Luz e gás: estás a pagar <u>a mais?</u></h2>
       <p class="lead">Diz-nos quanto gastas. Nós pomos todas as ofertas em fila, da mais barata à mais cara, já com as promoções do momento.</p>
       <form class="f" id="fe">
+        <div class="fatura">
+          <p class="ft">📄 Tens a fatura em PDF? Carrega-a e preenchemos tudo por ti.</p>
+          <input type="file" id="e_file" accept="application/pdf,.pdf"><label class="kb fbtn" for="e_file">Carregar a fatura</label>
+          <small>A fatura é lida só no teu dispositivo. Não é enviada para lado nenhum.</small>
+          <div id="e_fres" role="status" aria-live="polite"></div>
+        </div>
         <div class="seg" role="group" aria-label="tipo de fornecimento">
           <button type="button" data-t="luz" aria-pressed="true">Só luz</button>
           <button type="button" data-t="gas" aria-pressed="false">Só gás</button>
@@ -483,6 +496,40 @@ function energia(){
   $('e_sum').innerHTML=`${save2(ref-best.a)}<p>A mais barata: ${esc(best.n)} · ${esc(best.o)}, cerca de ${eur.format(best.a)}/ano</p><p class="ref">${now?`Comparado com o que pagas hoje (${eur.format(now)}/mês).`:`Comparado com uma oferta típica do mercado (${eur.format(med/12)}/mês). Diz-nos quanto pagas hoje e fazemos as contas à tua poupança real.`} Valores aproximados, já com IVA (6% nos primeiros 200 kWh de eletricidade por mês, até 6,9 kVA) e taxas.</p>`;
   $('e_list').innerHTML=rows.slice(0,N).map((r,i)=>`<li><span class="n">${i+1}</span><span class="nm">${esc(r.n)} · ${esc(r.o)}<span class="d">${r.det}</span>${r.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</span><span class="v">${eur.format(r.a)}<small>${eur.format(r.a/12)}/mês</small>${badge(ref-r.a)}${r.url?`<a class="go" href="${r.url}" target="_blank" rel="noopener">Quero esta!</a>`:''}</span><div class="mt"><span style="width:${best.a/r.a*100}%"></span></div></li>`).join('')+(rows.length>N?`<li class="empty">E mais ${rows.length-N} ofertas mais caras.</li>`:'');
 }
+/* ===== LER A FATURA (PDF, tudo no dispositivo) ===== */
+let PDFJS=null;
+const loadPDFJS=()=>PDFJS||(PDFJS=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';ok(window.pdfjsLib)};s.onerror=()=>{PDFJS=null;ko(new Error('pdfjs'))};document.head.appendChild(s)}));
+async function textoPDF(file){const lib=await loadPDFJS(),doc=await lib.getDocument({data:await file.arrayBuffer()}).promise;let t='';for(let i=1;i<=doc.numPages;i++){const c=await(await doc.getPage(i)).getTextContent();t+=c.items.map(x=>x.str).join(' ')+'\n'}return t.replace(/\s+/g,' ')}
+function lerFatura(t){
+  const pn=s=>s==null?null:parseFloat(String(s).replace(',','.')),f=re=>{const m=t.match(re);return m?m[1]:null},R={};
+  const kva=pn(f(/(\d{1,2}[.,]\d{1,2})\s*kVA/i));if(kva)R.pot=[3.45,4.6,5.75,6.9,10.35].reduce((a,b)=>Math.abs(b-kva)<Math.abs(a-kva)?b:a);R.kva=kva;
+  R.k=pn(f(/consumo m[ée]dio de (?:eletricidade|energia el[ée]trica|luz)\D{0,25}(\d+(?:[.,]\d+)?)\s*kWh/i));
+  R.g=pn(f(/consumo m[ée]dio de g[áa]s(?: natural)?\D{0,25}(\d+(?:[.,]\d+)?)\s*kWh/i));
+  R.temGas=/g[áa]s natural/i.test(t)&&/\bCUI\b|escal[ãa]o/i.test(t);R.temLuz=/\bCPE\b|kVA/i.test(t);
+  R.tf=pn(f(/Pot[êe]ncia Contratada:\s*(\d+,\d+)\s*€\s*\/\s*dia/i));R.tv=pn(f(/Energia Simples:\s*(\d+,\d+)\s*€\s*\/\s*kWh/i));
+  const gi=t.search(/Termo Fixo:\s*\d/i);if(gi>=0){const s=t.slice(gi,gi+300);R.gtf=pn((s.match(/Termo Fixo:\s*(\d+,\d+)/i)||[])[1]);R.gtv=pn((s.match(/Energia:\s*(\d+,\d+)\s*€\s*\/\s*kWh/i)||[])[1])}
+  R.bi=/bi-?hor[áa]ri|tri-?hor[áa]ri/i.test(t)&&!/Simples/.test(t);
+  R.com=([['Galp',/galp|petrogal/i],['EDP',/\bEDP\b/],['Iberdrola',/iberdrola/i],['Endesa',/endesa/i],['Goldenergy',/goldenergy/i],['Repsol',/repsol/i],['Plenitude',/plenitude/i],['SU Eletricidade',/SU Eletricidade/i],['MEO Energia',/MEO Energia/i],['Luzboa',/luzboa/i],['Coopérnico',/coop[ée]rnico/i],['EZU Energia',/\bEZU\b/],['Dourogás',/dourog[áa]s/i]].find(([,re])=>re.test(t))||[])[0]||null;
+  R.oferta=f(/Designa[çc][ãa]o da Oferta\s+(.{3,60}?)\s+(?:Local de|N\.?[ºo°] )/i);
+  return R}
+$('e_file').addEventListener('change',async e=>{
+  const file=e.target.files[0],out=$('e_fres');if(!file)return;
+  out.innerHTML='<p>A ler a fatura…</p>';
+  let t='';try{t=await textoPDF(file)}catch(err){out.innerHTML=`<p class="er">Não conseguimos abrir este ficheiro.</p><p>Confirma que é a fatura em PDF, tal como a recebeste por email ou na área de cliente.</p>`;e.target.value='';return}
+  e.target.value='';
+  if(t.replace(/\s/g,'').length<200){out.innerHTML='<p class="er">Esta fatura parece ser uma imagem digitalizada.</p><p>Por agora só conseguimos ler faturas em PDF com texto, como as que vêm da área de cliente. Podes preencher os valores à mão aqui em baixo.</p>';return}
+  const R=lerFatura(t);
+  if(!R.temLuz&&!R.temGas){out.innerHTML='<p class="er">Isto não parece uma fatura de eletricidade ou gás.</p>';return}
+  const modo=R.temLuz&&R.temGas?'dual':R.temGas?'gas':'luz';$(`fe`).querySelector(`.seg button[data-t="${modo}"]`).click();
+  const set=(id,v)=>{if(v==null||!isFinite(v))return;$(id).value=v};
+  if(R.pot)$('e_pot').value=String(R.pot);set('e_k',R.k);set('e_g',R.g);
+  const falta=[];if(modo!=='gas'){if(!R.k)falta.push('o consumo médio de eletricidade');if(!R.pot)falta.push('a potência contratada')}if(modo!=='luz'&&!R.g)falta.push('o consumo médio de gás');
+  let atual=null;const pi=PIDX[$('e_pot').value]??3,k=v('e_k'),g=v('e_g');
+  if((modo==='gas'||R.tf&&R.tv)&&(modo==='luz'||R.gtf&&R.gtv)&&!falta.length){const e5=Array(5).fill([R.tf||0,R.tv||0]),g4=Array(4).fill([R.gtf||0,R.gtv||0]);atual=custoE(['X','',modo[0].toUpperCase(),e5,g4,0,0,0],modo,k,pi,g,false).a/12;$('e_now').value=atual.toFixed(2)}
+  ['e_k','e_g','e_now'].forEach(id=>$(id).dispatchEvent(new Event('input',{bubbles:true})));$('e_pot').dispatchEvent(new Event('change',{bubbles:true}));
+  const lido=[R.com?`${esc(R.com)}${R.oferta?' · '+esc(R.oferta):''}`:'',modo!=='gas'&&R.kva?`${String(R.kva).replace('.',',')} kVA`:'',modo!=='gas'&&R.k?`${n0.format(R.k)} kWh/mês de eletricidade`:'',modo!=='luz'&&R.g?`${n0.format(R.g)} kWh/mês de gás`:''].filter(Boolean).join(' · ');
+  out.innerHTML=`<p class="ok">✓ Fatura lida${lido?': '+lido:''}</p>`+(atual?`<p>Com os preços do teu contrato, num mês normal pagas cerca de <b>${eur.format(atual)}</b>, sem descontos temporários. Pusemos esse valor em «Quanto pagas hoje».</p>`:'<p>Não encontrámos os preços do teu contrato na fatura. Se quiseres, escreve em «Quanto pagas hoje» o valor de uma fatura normal.</p>')+(R.bi?'<p>A tua tarifa é bi-horária ou tri-horária. Por agora comparamos só ofertas de tarifa simples.</p>':'')+(falta.length?`<p class="er">Não encontrámos ${falta.join(' nem ')}. Confirma os valores aqui em baixo.</p>`:'<p>Confirma os valores aqui em baixo e vê o resultado.</p>');
+});
 $('fe').querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
   et=b.dataset.t;$('fe').querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   $('e_luz').classList.toggle('hide',et==='gas');$('e_gasl').classList.toggle('hide',et==='luz');run();
