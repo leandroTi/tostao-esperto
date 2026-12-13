@@ -447,7 +447,7 @@ const eur3=new Intl.NumberFormat('pt-PT',{style:'currency',currency:'EUR',minimu
 const km1=new Intl.NumberFormat('pt-PT',{maximumFractionDigits:1});
 const v=id=>{const x=parseFloat(String($(id).value).replace(',','.'));return isFinite(x)&&x>=0?x:0};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const badge=a=>a>0.5?`<span class="save">Poupas ${eur.format(a/12)}/mês</span><small class="dn">${eur.format(a)}/ano</small>`:a<-0.5?`<span class="save no">Pagas mais ${eur.format(-a/12)}/mês</span><small class="up">${eur.format(-a)}/ano</small>`:`<span class="save eq">Fica igual</span>`;
+const badge=a=>a>0.5?`<span class="save">Poupas ${eur.format(a/12)}/mês</span><small class="dn">ou seja, ${eur.format(a)} por ano</small>`:a<-0.5?`<span class="save no">Pagas mais ${eur.format(-a/12)}/mês</span><small class="up">ou seja, ${eur.format(-a)} a mais por ano</small>`:`<span class="save eq">Fica igual</span>`;
 const save2=a=>`<p>Dá para poupar até<strong>${eur.format(Math.max(a,0))}<span> /ano</span></strong><b class="pm">ou seja, ${eur.format(Math.max(a,0)/12)} por mês</b></p>`;
 const diff=(d,unit)=>d>0.005?`<small class="dn">poupa ${eur.format(d)}${unit}</small>`:d<-0.005?`<small class="up">mais ${eur.format(-d)}${unit}</small>`:'';
 
@@ -474,13 +474,13 @@ function custoE(o,mode,k,pi,g,promo){const[,,,e,gg,sv,rb0,nc0]=o,rb=rb0||Z7,nc=n
 function energia(){
   const k=v('e_k'),pi=PIDX[$('e_pot').value]??3,g=v('e_g'),now=v('e_now'),on=$('e_pr').checked,F={luz:'E',gas:'G',dual:'D'}[et];
   const rows=ERSE.filter(o=>o[2]===F).map(o=>{const c=custoE(o,et,k,pi,g,on),[nm,url]=COMS[o[0]]||[o[0],''];
-    const det=[et!=='gas'?`luz ${eur3.format(o[3][pi][1]*IVA)}/kWh · potência ${eur3.format(o[3][pi][0]*IVA)}/dia`:'',et!=='luz'?`gás ${eur3.format(o[4][escG(g)][1]*IVA)}/kWh · fixo ${eur3.format(o[4][escG(g)][0]*IVA)}/dia`:''].filter(Boolean).join(' · ');
+    const det=[et!=='gas'?`Eletricidade: energia ${eur3.format(o[3][pi][1]*IVA)}/kWh, potência ${eur3.format(o[3][pi][0]*IVA)}/dia`:'',et!=='luz'?`Gás: energia ${eur3.format(o[4][escG(g)][1]*IVA)}/kWh, termo fixo ${eur3.format(o[4][escG(g)][0]*IVA)}/dia`:''].filter(Boolean).join(' · ')+' (com IVA)';
     const tags=[on&&c.p>0.5?`Desconto de boas-vindas: ${eur.format(c.p)} no 1.º ano`:'',o[8]?'Preço indexado: muda todos os meses':'',o[9]?'Tem fidelização':'',o[5]?`Inclui serviços extra (${eur.format(o[5])}/ano)`:''].filter(Boolean);
     return{n:nm,url,o:o[1],a:c.a,det,tags}}).sort((x,y)=>x.a-y.a);
   if(!rows.length){SAV.energia=0;$('e_sum').innerHTML='<p>Sem ofertas para mostrar.</p>';$('e_list').innerHTML='';return}
   const best=rows[0],med=rows[Math.floor(rows.length/2)].a,ref=now?now*12:med,N=15;
   SAV.energia=Math.max(0,ref-best.a);
-  $('e_sum').innerHTML=`${save2(ref-best.a)}<p>A mais barata: ${esc(best.n)} · ${esc(best.o)}, cerca de ${eur.format(best.a)}/ano</p><p class="ref">${now?`Comparado com o que pagas hoje (${eur.format(now)}/mês).`:`Comparado com uma oferta típica do mercado (${eur.format(med/12)}/mês). Diz-nos quanto pagas hoje e fazemos as contas à tua poupança real.`} Valores aproximados, já com IVA (6% nos primeiros 200 kWh de luz por mês, até 6,9 kVA) e taxas.</p>`;
+  $('e_sum').innerHTML=`${save2(ref-best.a)}<p>A mais barata: ${esc(best.n)} · ${esc(best.o)}, cerca de ${eur.format(best.a)}/ano</p><p class="ref">${now?`Comparado com o que pagas hoje (${eur.format(now)}/mês).`:`Comparado com uma oferta típica do mercado (${eur.format(med/12)}/mês). Diz-nos quanto pagas hoje e fazemos as contas à tua poupança real.`} Valores aproximados, já com IVA (6% nos primeiros 200 kWh de eletricidade por mês, até 6,9 kVA) e taxas.</p>`;
   $('e_list').innerHTML=rows.slice(0,N).map((r,i)=>`<li><span class="n">${i+1}</span><span class="nm">${esc(r.n)} · ${esc(r.o)}<span class="d">${r.det}</span>${r.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</span><span class="v">${eur.format(r.a)}<small>${eur.format(r.a/12)}/mês</small>${badge(ref-r.a)}${r.url?`<a class="go" href="${r.url}" target="_blank" rel="noopener">Quero esta!</a>`:''}</span><div class="mt"><span style="width:${best.a/r.a*100}%"></span></div></li>`).join('')+(rows.length>N?`<li class="empty">E mais ${rows.length-N} ofertas mais caras.</li>`:'');
 }
 $('fe').querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
