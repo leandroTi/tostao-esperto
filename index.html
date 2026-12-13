@@ -467,9 +467,9 @@ const COMS={EDPC:['EDP','https://www.edp.pt/particulares/'],GALP:['Galp','https:
 const PIDX={'3.45':0,'4.6':1,'5.75':2,'6.9':3,'10.35':4},IVA=1.23,Z7=[0,0,0,0,0,0,0];
 const escG=g=>{const y=g*12;return y<=2400?0:y<=5500?1:y<=11000?2:3};
 function custoE(o,mode,k,pi,g,promo){const[,,,e,gg,sv,rb0,nc0]=o,rb=rb0||Z7,nc=nc0||Z7;let E=0,W=0,GE=0,GW=0,P=nc[0];
-  if(mode!=='gas'){const[tf,tv]=e[pi];E=tf*365*(1-rb[1]/100);W=tv*k*12*(1-rb[2]/100)-rb[3]*k*12;P+=(tf*365*nc[1]/100+tv*k*12*nc[2]/100+nc[3]*k*12)*IVA}
+  if(mode!=='gas'){const[tf,tv]=e[pi],kr=pi<=3?Math.min(k,200):0;E=tf*365*(1-rb[1]/100);W=(tv*(1-rb[2]/100)-rb[3])*12*(kr*1.06+(k-kr)*IVA)/IVA;P+=(tf*365*nc[1]/100+tv*k*12*nc[2]/100+nc[3]*k*12)*IVA}
   if(mode!=='luz'){const[tf,tv]=gg[escG(g)];GE=tf*365*(1-rb[4]/100);GW=tv*g*12*(1-rb[5]/100)-rb[6]*g*12;P+=(tf*365*nc[4]/100+tv*g*12*nc[5]/100+nc[6]*g*12)*IVA}
-  const tax=mode!=='gas'?36.25+0.86+k*12*0.001*IVA:0;
+  const tax=(mode!=='gas'?36.25+0.86+k*12*0.001*IVA:0)+(mode!=='luz'?g*12*0.0152532*IVA:0);
   return{a:(E+W+GE+GW)*IVA+sv-rb[0]+tax-(promo?P:0),p:P}}
 function energia(){
   const k=v('e_k'),pi=PIDX[$('e_pot').value]??3,g=v('e_g'),now=v('e_now'),on=$('e_pr').checked,F={luz:'E',gas:'G',dual:'D'}[et];
@@ -480,7 +480,7 @@ function energia(){
   if(!rows.length){SAV.energia=0;$('e_sum').innerHTML='<p>Sem ofertas para mostrar.</p>';$('e_list').innerHTML='';return}
   const best=rows[0],med=rows[Math.floor(rows.length/2)].a,ref=now?now*12:med,N=15;
   SAV.energia=Math.max(0,ref-best.a);
-  $('e_sum').innerHTML=`${save2(ref-best.a)}<p>A mais barata: ${esc(best.n)} · ${esc(best.o)}, cerca de ${eur.format(best.a)}/ano</p><p class="ref">${now?`Comparado com o que pagas hoje (${eur.format(now)}/mês).`:`Comparado com uma oferta típica do mercado (${eur.format(med/12)}/mês). Diz-nos quanto pagas hoje e fazemos as contas à tua poupança real.`} Valores aproximados, já com IVA e taxas.</p>`;
+  $('e_sum').innerHTML=`${save2(ref-best.a)}<p>A mais barata: ${esc(best.n)} · ${esc(best.o)}, cerca de ${eur.format(best.a)}/ano</p><p class="ref">${now?`Comparado com o que pagas hoje (${eur.format(now)}/mês).`:`Comparado com uma oferta típica do mercado (${eur.format(med/12)}/mês). Diz-nos quanto pagas hoje e fazemos as contas à tua poupança real.`} Valores aproximados, já com IVA (6% nos primeiros 200 kWh de luz por mês, até 6,9 kVA) e taxas.</p>`;
   $('e_list').innerHTML=rows.slice(0,N).map((r,i)=>`<li><span class="n">${i+1}</span><span class="nm">${esc(r.n)} · ${esc(r.o)}<span class="d">${r.det}</span>${r.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</span><span class="v">${eur.format(r.a)}<small>${eur.format(r.a/12)}/mês</small>${badge(ref-r.a)}${r.url?`<a class="go" href="${r.url}" target="_blank" rel="noopener">Quero esta!</a>`:''}</span><div class="mt"><span style="width:${best.a/r.a*100}%"></span></div></li>`).join('')+(rows.length>N?`<li class="empty">E mais ${rows.length-N} ofertas mais caras.</li>`:'');
 }
 $('fe').querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
