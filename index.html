@@ -60,7 +60,7 @@ nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
     <div>
       <h1><a href="#inicio" style="text-decoration:none"><span>Tostão Esperto</span></a></h1>
       <p>A dica de amigo para pagares menos nas contas da casa, do carro e do dia a dia. Nós fazemos as contas, tu ficas com a poupança.</p>
-      <div class="psst"><b>Psst:</b><span>Isto ainda é uma versão de teste. Os nomes e os preços que vês são inventados, só para mostrar como funciona.</span></div>
+      <div class="psst"><b>Psst:</b><span>Versão de teste com preços reais, tirados de fontes públicas como a DGEG, a ERSE e a DECO PROteste. Em cada simulador dizemos de onde vêm os números e de quando são. Confirma sempre antes de decidires.</span></div>
     </div>
     <svg viewBox="0 0 240 240" role="img" aria-label="O tostão, uma moedinha sorridente, a acenar">
       <defs>
@@ -299,14 +299,13 @@ ol.rank .v small{display:block;font:600 14px Nunito,sans-serif;color:var(--mute)
   <div class="grid">
     <div>
       <h2>Painéis solares: <u>em quantos anos</u> se pagam?</h2>
-      <p class="lead">Diz-nos onde moras e quanto gastas. Comparamos os orçamentos dos instaladores e ordenamos pelo que se paga mais depressa.</p>
+      <p class="lead">Diz-nos onde moras e quanto gastas. Comparamos vários tamanhos de sistema e ordenamos pelo que se paga mais depressa.</p>
       <form class="f" id="fs">
         <label>Onde moras<select id="s_loc"></select></label>
         <div class="pair">
           <label>Luz por mês (kWh)<small>Vem na fatura</small><input id="s_k" type="number" inputmode="decimal" min="0" value="300"></label>
-          <label>Preço do kWh (€)<small>O que pagas hoje</small><input id="s_p" type="number" inputmode="decimal" min="0" step="0.001" value="0.18"></label>
+          <label>Preço do kWh (€)<small>O que pagas hoje, com IVA</small><input id="s_p" type="number" inputmode="decimal" min="0" step="0.001" value="0.20"></label>
         </div>
-        <label class="ck"><input type="checkbox" id="s_pr" checked>Contar com as promoções dos instaladores</label>
         <div class="gl" data-t="kwp,autoconsumo,kwh"></div>
         <div class="keep" data-f="fs"><button type="button" class="kb">Guardar para a próxima vez</button><span class="ks"></span></div>
       </form>
@@ -315,7 +314,7 @@ ol.rank .v small{display:block;font:600 14px Nunito,sans-serif;color:var(--mute)
     <div class="out" aria-live="polite">
       <div class="sum" id="s_sum"></div>
       <ol class="rank" id="s_list"></ol>
-      <p class="src">Contas aproximadas: produção média da tua zona, 70% da energia gasta em casa e o resto vendido à rede a 5 cênt./kWh. Na versão a sério, a produção vem do PVGIS, a ferramenta gratuita da Comissão Europeia.</p>
+      <p class="src">Produção real da capital do teu distrito, calculada com o PVGIS (Comissão Europeia). Contas aproximadas: 70% da energia gasta em casa e o resto vendido à rede a 5 cênt./kWh. Preços: intervalos de mercado publicados em 2026; o orçamento final depende do teu telhado. Pede sempre pelo menos 3 orçamentos.</p>
     </div>
   </div>
 </section>
@@ -379,7 +378,7 @@ ol.rank .v small{display:block;font:600 14px Nunito,sans-serif;color:var(--mute)
   <div class="grid">
     <div>
       <h2>Seguro do carro <u>sem pagar a mais</u></h2>
-      <p class="lead">Toda a gente tem de ter, quase ninguém compara. Diz-nos meia dúzia de coisas e pomos as seguradoras em fila.</p>
+      <p class="lead">Toda a gente tem de ter, quase ninguém compara. Diz-nos quanto pagas e vemos se estás acima da média. Depois é só pedir simulações.</p>
       <form class="f" id="fg">
         <div class="seg" role="group" aria-label="cobertura">
           <button type="button" data-t="ter" aria-pressed="true">Contra terceiros</button>
@@ -389,9 +388,7 @@ ol.rank .v small{display:block;font:600 14px Nunito,sans-serif;color:var(--mute)
           <label>A tua idade<input id="g_age" type="number" inputmode="numeric" min="18" max="99" value="40"></label>
           <label>Anos de carta<input id="g_carta" type="number" inputmode="numeric" min="0" max="80" value="15"></label>
         </div>
-        <label id="g_vall" class="hide">Quanto vale o carro (€)<input id="g_val" type="number" inputmode="decimal" min="0" step="500" value="15000"></label>
         <label>Quanto pagas hoje por ano (€)<small>Opcional, para saberes quanto poupas</small><input id="g_now" type="number" inputmode="decimal" min="0" placeholder="Por exemplo, 280"></label>
-        <label class="ck"><input type="checkbox" id="g_pr" checked>Contar com descontos e campanhas</label>
         <div class="gl" data-t="terceiros,danos,sinistro"></div>
         <div class="keep" data-f="fg"><button type="button" class="kb">Guardar para a próxima vez</button><span class="ks"></span></div>
       </form>
@@ -400,7 +397,7 @@ ol.rank .v small{display:block;font:600 14px Nunito,sans-serif;color:var(--mute)
     <div class="out" aria-live="polite">
       <div class="sum" id="g_sum"></div>
       <ol class="rank" id="g_list"></ol>
-      <p class="src">Preços indicativos. O valor final depende do carro, da morada e do teu histórico.</p>
+      <p class="src">Média nacional: análise da MUDEY a apólices renovadas (fevereiro de 2026), em que o seguro subiu 11,4% num ano. O preço de cada seguradora é sempre personalizado: depende do carro, da morada e do teu histórico. Por isso, não mostramos preços inventados.</p>
     </div>
   </div>
 </section>
@@ -414,7 +411,6 @@ ol.rank .v small{display:block;font:600 14px Nunito,sans-serif;color:var(--mute)
       <form class="f" id="fm">
         <label>Onde costumas ir<select id="m_cur"></select></label>
         <div class="items" id="m_items"></div>
-        <label class="ck"><input type="checkbox" id="m_pr" checked>Contar com o cartão de cliente</label>
         <div class="gl" data-t="cartao,porkg"></div>
         <div class="keep" data-f="fm"><button type="button" class="kb">Guardar para a próxima vez</button><span class="ks"></span></div>
       </form>
@@ -423,7 +419,7 @@ ol.rank .v small{display:block;font:600 14px Nunito,sans-serif;color:var(--mute)
     <div class="out" aria-live="polite">
       <div class="sum" id="m_sum"></div>
       <ol class="rank" id="m_list"></ol>
-      <p class="src">Preços dos mesmos produtos em todos os supermercados. Na versão a sério, os preços teriam de ser recolhidos loja a loja ou cedidos pelas próprias marcas.</p>
+      <p class="src">Preços dos produtos recolhidos no Continente Online a 13/12/2026. Para os outros supermercados, aplicamos o índice de preços do estudo anual da DECO PROteste aos supermercados online (2025), que compara mais de 200 produtos. É uma estimativa: em cada produto, o mais barato pode mudar. Mercadona, Lidl e Aldi não vendem online e não entram no estudo.</p>
     </div>
   </div>
 </section>
@@ -461,7 +457,6 @@ const BANCOS={ // habitação: spread mínimo com produtos (set. 2026); pessoal 
  pes:[['Banco Best',6.9,'https://www.bancobest.pt/'],['Caixa Geral de Depósitos',10.0,'https://www.cgd.pt/'],['Credibom',10.05,'https://www.credibom.pt/'],['Cetelem',10.1,'https://www.cetelem.pt/'],['Banco CTT',10.1,'https://www.bancoctt.pt/'],['Cofidis',10.2,'https://www.cofidis.pt/'],['Puzzle',10.2,'https://www.puzzle.pt/'],['Unibanco',10.3,'https://www.unibanco.pt/'],['Oney',10.4,'https://www.oney.pt/'],['Younited Credit',10.99,'https://pt.younited-credit.com/'],['ActivoBank',11.0,'https://www.activobank.pt/'],['Millennium bcp',11.2,'https://www.millenniumbcp.pt/'],['Novo Banco',11.8,'https://www.novobanco.pt/'],['Santander',12.0,'https://www.santander.pt/'],['BPI',13.3,'https://www.bancobpi.pt/'],['Crédito Agrícola',14.2,'https://www.creditoagricola.pt/'],['Bankinter',16.0,'https://www.bankinter.pt/']],
  auto:[['Credibom',9.11,'https://www.credibom.pt/','TAN desde 7,25% em carros novos e 9,20% em usados'],['BBVA',9.6,'https://www.bbva.pt/'],['Santander',10.3,'https://www.santander.pt/','TAN desde 6,50% em carros novos e 8,50% em usados']]
 };
-const LOCS={Lisboa:[38.7223,-9.1393],Porto:[41.1579,-8.6291],Braga:[41.5454,-8.4265],Coimbra:[40.2033,-8.4103],Leiria:[39.7436,-8.8071],Aveiro:[40.6405,-8.6538],Viseu:[40.6566,-7.9125],'Setúbal':[38.5244,-8.8882],'Évora':[38.5714,-7.9135],Faro:[37.0194,-7.9304]};
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
 /* ===== LUZ E GÁS ===== */
@@ -552,31 +547,28 @@ const head=(a,line,ref)=>`${save2(a)}<p>${line}</p>${ref?`<p class="ref">${ref}<
 const segs=(fid,cb)=>$(fid).querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{$(fid).querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.t);run()}));
 const n1=new Intl.NumberFormat('pt-PT',{maximumFractionDigits:1}),n0=new Intl.NumberFormat('pt-PT',{maximumFractionDigits:0});
 
-/* ===== PAINÉIS SOLARES (exemplo) ===== */
-const SOL_Y={Lisboa:1550,Porto:1400,Braga:1380,Coimbra:1450,Leiria:1450,Aveiro:1420,Viseu:1430,'Setúbal':1560,'Évora':1600,Faro:1650};
-const SOLAR=[
-  {n:'Instalador A',k:3,c:4200,pr:{pct:10,t:'-10% na instalação até ao fim do mês'}},
-  {n:'Instalador B',k:4,c:5300},
-  {n:'Instalador C',k:3,c:3900,pr:{off:300,t:'300 € de desconto a pronto pagamento'}},
-  {n:'Instalador D',k:5,c:6800,pr:{off:250,t:'Oferta da monitorização (250 €)'}},
-  {n:'Instalador E',k:4,c:5600,pr:{pct:8,t:'-8% para quem já é cliente de energia'}},
-  {n:'Instalador F',k:2,c:2900}
+/* ===== PAINÉIS SOLARES ===== */
+const SOL_Y={'Aveiro':1519,'Beja':1623,'Braga':1424,'Bragança':1524,'Castelo Branco':1586,'Coimbra':1466,'Évora':1609,'Faro':1747,'Funchal':1413,'Guarda':1544,'Leiria':1500,'Lisboa':1580,'Ponta Delgada':1310,'Portalegre':1579,'Porto':1510,'Santarém':1586,'Setúbal':1624,'Viana do Castelo':1484,'Vila Real':1477,'Viseu':1508}; // kWh/ano por kWp, PVGIS (inclinação ótima, 14% de perdas)
+const SOLAR=[ // c: preço típico; lo/hi: intervalo de mercado em 2026
+  {n:'Kit de varanda «ligar à tomada» (0,8 kWp)',k:.8,c:399,lo:399,hi:439,y:.7,s:0,t:'Instalas tu, sem obras. Preço de loja (Leroy Merlin). Rende menos por ficar na vertical'},
+  {n:'Sistema instalado de 3 kWp',k:3,c:5250,lo:4500,hi:6000},
+  {n:'Sistema instalado de 4 kWp',k:4,c:6500,lo:5500,hi:7500},
+  {n:'Sistema instalado de 5 kWp',k:5,c:7750,lo:6500,hi:9000}
 ];
-$('s_loc').innerHTML=Object.keys(LOCS).map(l=>`<option>${esc(l)}</option>`).join('');
+$('s_loc').innerHTML=Object.keys(SOL_Y).map(l=>`<option${l==='Lisboa'?' selected':''}>${esc(l)}</option>`).join('');
 function solar(){
-  const Y=SOL_Y[$('s_loc').value]||1500,cons=v('s_k')*12,p=v('s_p'),on=$('s_pr').checked;
+  const Y=SOL_Y[$('s_loc').value]||1550,cons=v('s_k')*12,p=v('s_p');
   const rows=SOLAR.map(o=>{
-    const prod=o.k*Y,self=Math.min(prod*.7,cons),sav=self*p+(prod-self)*.05;
-    const off=on&&o.pr?(o.pr.pct?o.c*o.pr.pct/100:o.pr.off):0,cost=o.c-off,pb=sav>0?cost/sav:Infinity;
-    return{n:o.n,cost,sav,pb,t:off?o.pr.t:'',d:`${n1.format(o.k)} kWp · ${eur.format(cost)} · produz ${n0.format(prod)} kWh/ano`};
+    const prod=o.k*Y*(o.y||1),self=Math.min(prod*.7,cons),sav=self*p+(prod-self)*(o.s??.05),pb=sav>0?o.c/sav:Infinity;
+    return{n:o.n,cost:o.c,sav,pb,t:o.t||'',d:`${eur.format(o.lo)}${o.hi>o.lo?` a ${eur.format(o.hi)}`:''} · produz cerca de ${n0.format(prod)} kWh/ano`};
   }).sort((a,b)=>a.pb-b.pb);
   const best=rows[0];
   if(!isFinite(best.pb)){SAV.solar=0;$('s_sum').innerHTML='<p>Indica o consumo e o preço do kWh.</p>';$('s_list').innerHTML='';return}
-  SAV.solar=best.sav;$('s_sum').innerHTML=`<p>Paga-se em apenas<strong>${n1.format(best.pb)}<span> anos</span></strong></p><p>A melhor: ${esc(best.n)} · poupas ${eur.format(best.sav/12)}/mês, ou seja, ${eur.format(best.sav)}/ano</p>`;
-  $('s_list').innerHTML=rows.map((r,i)=>row(i,{...r,g:'Pedir orçamento',v:`${n1.format(r.pb)} anos`,s:'Para se pagar',b:badge(r.sav),w:best.pb/r.pb*100})).join('');
+  SAV.solar=best.sav;$('s_sum').innerHTML=`<p>Paga-se em apenas<strong>${n1.format(best.pb)}<span> anos</span></strong></p><p>O que se paga mais depressa: ${esc(best.n)} · poupas ${eur.format(best.sav/12)}/mês, ou seja, ${eur.format(best.sav)}/ano</p><p class="ref">Um sistema maior demora mais a pagar-se, mas poupa mais por ano.</p>`;
+  $('s_list').innerHTML=rows.map((r,i)=>row(i,{...r,v:`${n1.format(r.pb)} anos`,s:'Para se pagar',b:badge(r.sav),w:best.pb/r.pb*100})).join('');
 }
 
-/* ===== CARRO ELÉTRICO (exemplo) ===== */
+/* ===== CARRO ELÉTRICO ===== */
 const CARGA=[ // €/kWh com IVA. Casa: ofertas ERSE de 11/12/2026 (6,9 kVA). Rua: preços médios da rede Mobi.E em 2026
   {n:'Em casa · bi-horário, à noite (melhor oferta)',p:.110,t:'Preço das horas de vazio na oferta mais barata da ERSE'},
   {n:'Em casa · bi-horário, à noite (oferta típica)',p:.133},
@@ -594,7 +586,7 @@ function eletrico(){
   $('v_list').innerHTML=rows.map((r,i)=>row(i,{...r,v:eur.format(r.cost),s:'Por ano',b:badge(comb-r.cost),w:best.cost/r.cost*100})).join('');
 }
 
-/* ===== TELECOMUNICAÇÕES (exemplo) ===== */
+/* ===== TELECOMUNICAÇÕES ===== */
 const PACK=[ // preço base por mês; all = com 1 telemóvel; sim = cada telemóvel extra; f = fidelização (meses)
   {n:'DIGI',net:10,tv:19,all:22,sim:4.5,f:3,u:'https://www.digi.pt/',x:'Cobertura ainda não chega a todo o país'},
   {n:'Liga-T',net:15,tv:17.99,all:null,sim:0,f:0,u:'https://www.liga-t.pt/',x:'Operador regional: confirma se chega à tua morada'},
@@ -616,52 +608,42 @@ function telecom(){
 }
 segs('ft',t=>{tt=t;$('t_siml').classList.toggle('hide',t!=='all')});
 
-/* ===== SEGURO AUTOMÓVEL (exemplo) ===== */
-const SEG=[
-  {n:'Seguradora A',b:195,r:.021,pr:{pct:15,t:'-15% se contratares online'}},
-  {n:'Seguradora B',b:178,r:.024},
-  {n:'Seguradora C',b:212,r:.018,pr:{pct:8.33,t:'1 mês oferecido no 1.º ano'}},
-  {n:'Seguradora D',b:169,r:.026},
-  {n:'Seguradora E',b:230,r:.017,pr:{pct:10,t:'-10% com seguro da casa na mesma seguradora'}},
-  {n:'Seguradora F',b:186,r:.023},
-  {n:'Seguradora G',b:205,r:.020,pr:{pct:12,t:'Campanha: -12% para condutores sem acidentes'}},
-  {n:'Seguradora H',b:240,r:.016}
+/* ===== SEGURO AUTOMÓVEL ===== */
+const SEG_MEDIA=344; // prémio médio anual, análise MUDEY a apólices renovadas (fev. 2026)
+const SEG=[ // o preço é sempre personalizado: mostramos onde simular
+  ['Generali Tranquilidade','https://www.tranquilidade.pt/','1.º lugar no estudo DECO PROteste às seguradoras (2025)'],
+  ['Fidelidade','https://www.fidelidade.pt/'],['Allianz','https://www.allianz.pt/'],['Ageas Seguros','https://www.ageas.pt/'],
+  ['Zurich','https://www.zurich.com.pt/'],['Liberty Seguros','https://www.libertyseguros.pt/'],['Logo','https://www.logo.pt/','Seguradora só online'],
+  ['OK! teleseguros','https://www.okteleseguros.pt/','Seguradora só online'],['Verti','https://www.verti.pt/','Seguradora só online'],
+  ['MUDEY (corretor)','https://www.mudey.pt/','Compara várias seguradoras de uma vez']
 ];
 let gt='ter';
 function seguro(){
-  const age=v('g_age'),carta=v('g_carta'),val=v('g_val'),now=v('g_now'),on=$('g_pr').checked;
-  const fa=age<25?1.7:age<30?1.25:age>70?1.3:1,fc=carta<2?1.4:carta<5?1.15:1;
-  const rows=SEG.map(o=>{let a=o.b*fa*fc+(gt==='dp'?val*o.r:0);const off=on&&o.pr?a*o.pr.pct/100:0;a-=off;
-    return{n:o.n,a,t:off?o.pr.t:'',d:`${gt==='dp'?'Danos próprios':'Contra terceiros'} · ${eur.format(a/12)}/mês`}}).sort((x,y)=>x.a-y.a);
-  const best=rows[0],worst=rows[rows.length-1],ref=now||worst.a;
-  SAV.seguro=ref-best.a;$('g_sum').innerHTML=head(ref-best.a,`A mais barata: ${esc(best.n)}, ${eur.format(best.a)}/ano`,now?`Comparado com o que pagas hoje (${eur.format(now)}/ano).`:'Comparado com a seguradora mais cara. Diz-nos quanto pagas hoje e fazemos as contas à tua poupança real.');
-  $('g_list').innerHTML=rows.map((r,i)=>row(i,{...r,g:'Pedir simulação',v:eur.format(r.a),s:'Por ano',b:badge(ref-r.a),w:best.a/r.a*100})).join('');
+  const age=v('g_age'),carta=v('g_carta'),now=v('g_now'),d=now-SEG_MEDIA;
+  const aviso=age<30||carta<3?' Atenção: condutores com menos de 30 anos ou com carta recente costumam pagar bastante acima da média.':'';
+  SAV.seguro=0;
+  $('g_sum').innerHTML=now?(d>0.5?`<p>Estás a pagar acima da média<strong>${eur.format(d)}<span> /ano</span></strong><b class="pm">a média em Portugal é ${eur.format(SEG_MEDIA)}/ano</b></p><p>Vale a pena pedir simulações. Com o teu histórico sem acidentes, há boas hipóteses de baixar.${aviso}</p>`:`<p>Estás a pagar abaixo da média<strong>${eur.format(-d)}<span> /ano</span></strong><b class="pm">a média em Portugal é ${eur.format(SEG_MEDIA)}/ano</b></p><p>Já tens um bom preço. Mesmo assim, compara na renovação: os preços subiram em 2026.${aviso}</p>`):`<p>Em Portugal, paga-se em média<strong>${eur.format(SEG_MEDIA)}<span> /ano</span></strong><b class="pm">ou seja, ${eur.format(SEG_MEDIA/12)} por mês</b></p><p>Diz-nos quanto pagas hoje e dizemos-te se estás acima ou abaixo da média.${aviso}</p>`;
+  $('g_list').innerHTML=SEG.map(([n,u,x],i)=>`<li><span class="n">${i+1}</span><span class="nm">${esc(n)}<span class="d">${gt==='dp'?'Com danos próprios':'Contra terceiros'} · preço personalizado</span>${x?`<span class="tag">${esc(x)}</span>`:''}</span><span class="v"><a class="go" href="${u}" target="_blank" rel="noopener">Simular</a></span></li>`).join('');
 }
-segs('fg',t=>{gt=t;$('g_vall').classList.toggle('hide',t!=='dp')});
+segs('fg',t=>{gt=t});
 
-/* ===== SUPERMERCADO (exemplo) ===== */
-const SUPER=[
-  {n:'Supermercado A',i:1.00,pr:{pct:2,t:'Cartão de cliente: -2% em talão'}},
-  {n:'Supermercado B',i:.94},
-  {n:'Supermercado C',i:1.06,pr:{pct:5,t:'Cartão de cliente: -5% em talão'}},
-  {n:'Supermercado D',i:.91},
-  {n:'Supermercado E',i:.98,pr:{pct:3,t:'Cartão de cliente: -3% em talão'}},
-  {n:'Supermercado F',i:1.03,pr:{pct:4,t:'Cartão de cliente: -4% em talão'}}
+/* ===== SUPERMERCADO ===== */
+const SUPER=[ // índice de preços DECO PROteste, supermercados online, ano de 2025 (100 = o mais barato)
+  {n:'Continente',i:100,u:'https://www.continente.pt/'},{n:'Pingo Doce',i:101,u:'https://www.pingodoce.pt/'},{n:'Froiz',i:101,u:'https://www.froiz.com/'},
+  {n:'Auchan',i:102,u:'https://www.auchan.pt/'},{n:'360Hyper',i:102,u:'https://www.360hyper.pt/'},{n:'Intermarché',i:103,u:'https://www.intermarche.pt/'},{n:'Minipreço',i:104,u:'https://www.minipreco.pt/'}
 ];
-const PROD=[ // c: categoria, n: produto, u: embalagem, b: preço médio, s: carrinho da semana, k: só o básico
- ['Mercearia','Arroz agulha','1 kg',1.29,1,1],['Mercearia','Massa esparguete','500 g',0.89,2,1],['Mercearia','Azeite virgem extra','1 L',8.49,1,0],
- ['Mercearia','Açúcar branco','1 kg',1.09,0,0],['Mercearia','Café moído','250 g',3.49,1,0],['Mercearia','Atum em óleo','pack 3 latas',3.29,1,1],
- ['Lacticínios e ovos','Leite meio-gordo','1 L',0.85,6,4],['Lacticínios e ovos','Ovos classe M','dúzia',2.79,1,1],['Lacticínios e ovos','Iogurtes naturais','pack 4',1.59,2,1],
- ['Lacticínios e ovos','Queijo flamengo fatiado','200 g',2.19,1,1],['Lacticínios e ovos','Manteiga','250 g',2.69,0,0],
- ['Talho e peixaria','Frango inteiro','1 kg',3.49,1,1],['Talho e peixaria','Carne picada de vaca','500 g',4.29,1,0],['Talho e peixaria','Pescada congelada','1 kg',6.99,1,0],['Talho e peixaria','Fiambre fatiado','200 g',1.99,1,0],
- ['Fruta e legumes','Bananas','1 kg',1.39,1,1],['Fruta e legumes','Maçãs','1 kg',1.79,1,1],['Fruta e legumes','Batatas','2 kg',2.49,1,1],
- ['Fruta e legumes','Cebolas','1 kg',1.29,1,0],['Fruta e legumes','Tomate','1 kg',2.29,1,0],
- ['Padaria','Pão de forma','500 g',1.49,1,1],
- ['Bebidas','Água','pack 6 × 1,5 L',1.79,2,1],['Bebidas','Sumo de laranja','1 L',1.69,1,0],
- ['Casa e higiene','Detergente da roupa','40 doses',8.99,0,0],['Casa e higiene','Papel higiénico','12 rolos',4.49,1,0],['Casa e higiene','Gel de banho','750 ml',2.49,0,0]
+const PROD=[ // preços do Continente Online a 13/12/2026 (a opção mais barata para cada produto); c: categoria, n: produto, u: embalagem, b: preço, s: carrinho da semana, k: só o básico
+ ['Mercearia','Arroz agulha','1 kg',1.19,1,1],['Mercearia','Massa esparguete','500 g',0.69,2,1],['Mercearia','Azeite virgem extra','1 L',4.60,1,0],
+ ['Mercearia','Açúcar branco','1 kg',0.85,0,0],['Mercearia','Café moído','250 g',2.95,1,0],['Mercearia','Atum em óleo','385 g',2.74,1,1],
+ ['Lacticínios e ovos','Leite meio-gordo','1 L',0.85,6,4],['Lacticínios e ovos','Ovos classe M','dúzia',3.00,1,1],['Lacticínios e ovos','Iogurtes naturais','pack 4',1.09,2,1],
+ ['Lacticínios e ovos','Queijo flamengo fatiado','200 g',1.60,1,1],['Lacticínios e ovos','Manteiga','250 g',2.09,0,0],
+ ['Talho e peixaria','Frango inteiro','1 kg',2.49,1,1],['Talho e peixaria','Carne picada de porco','465 g',2.99,1,0],['Talho e peixaria','Pescada congelada','1 kg',5.99,1,0],['Talho e peixaria','Fiambre fatiado','200 g',1.59,1,0],
+ ['Fruta e legumes','Bananas','1 kg',1.19,1,1],['Fruta e legumes','Maçãs','1 kg',1.59,1,1],['Fruta e legumes','Batatas','2 kg',2.28,1,1],
+ ['Fruta e legumes','Cebolas','1 kg',0.99,1,0],['Fruta e legumes','Tomate','1 kg',2.19,1,0],
+ ['Padaria','Pão de forma','820 g',1.49,1,1],
+ ['Bebidas','Água','pack 6 × 1,5 L',3.49,2,1],['Bebidas','Sumo 100% laranja','1 L',1.33,1,0],
+ ['Casa e higiene','Detergente da roupa','46 doses',3.40,0,0],['Casa e higiene','Papel higiénico','12 rolos',2.59,1,0],['Casa e higiene','Gel de banho','1,5 L',2.89,0,0]
 ].map(([c,n,u,b,sm,k])=>({c,n,u,b,sm,k}));
-const r2=rng(2026);
-const PRECO=SUPER.map(sh=>PROD.map(p=>+(p.b*sh.i*(0.9+r2()*0.2)).toFixed(2)));
 let qty=PROD.map(()=>0);
 function itemsHTML(){
   let cat='';
@@ -674,16 +656,13 @@ $('m_items').addEventListener('click',e=>{const b=e.target.closest('button[data-
 $('m_cur').innerHTML=SUPER.map((s,i)=>`<option value="${i}">${esc(s.n)}</option>`).join('');
 itemsHTML();
 function supermercado(){
-  const on=$('m_pr').checked,ci=+$('m_cur').value||0,x=52/12,items=qty.reduce((a,q)=>a+(q>0),0);
+  const ci=+$('m_cur').value||0,items=qty.reduce((a,q)=>a+(q>0),0);
   if(!items){SAV.super=0;$('m_sum').innerHTML='<p>O teu carrinho ainda está vazio. Carrega no + dos produtos que compras numa semana.</p>';$('m_list').innerHTML='';return}
-  const tot=SUPER.map((sh,i)=>{const raw=PROD.reduce((a,p,j)=>a+qty[j]*PRECO[i][j],0);return raw*(1-(on&&sh.pr?sh.pr.pct/100:0))});
-  const wins=SUPER.map(()=>0);PROD.forEach((p,j)=>{if(!qty[j])return;let m=0;PRECO.forEach((pp,i)=>{if(pp[j]<PRECO[m][j])m=i});wins[m]++});
-  const mix=PROD.reduce((a,p,j)=>a+qty[j]*Math.min(...PRECO.map(pp=>pp[j])),0);
-  const cur=tot[ci];
-  const rows=SUPER.map((sh,i)=>({n:sh.n,c:tot[i],me:i===ci,t:on&&sh.pr?sh.pr.t:'',d:`Mais barato em ${wins[i]} de ${items} produtos${i===ci?' · é onde vais hoje':''}`})).sort((a,b)=>a.c-b.c);
+  const base=PROD.reduce((a,p,j)=>a+qty[j]*p.b,0),tot=SUPER.map(sh=>base*sh.i/100),cur=tot[ci];
+  const rows=SUPER.map((sh,i)=>({n:sh.n,c:tot[i],me:i===ci,u:sh.u,d:`${sh.i===100?'O mais barato no estudo':`Em média ${sh.i-100}% mais caro`}${i===ci?' · é onde vais hoje':''}`})).sort((a,b)=>a.c-b.c);
   const best=rows[0];
-  SAV.super=(cur-best.c)*52;$('m_sum').innerHTML=head((cur-best.c)*52,`O mais barato: ${esc(best.n)}, ${eur.format(best.c)} por semana`,`Comparado com o mesmo carrinho no ${esc(SUPER[ci].n)} (${eur.format(cur)} por semana), contando com uma ida às compras por semana. Se comprasses cada produto onde é mais barato, pagavas ${eur.format(mix)}, mas isso dá voltas.`);
-  $('m_list').innerHTML=rows.map((r,i)=>row(i,{...r,v:eur.format(r.c),s:'Por semana',b:r.me?'<span class="save eq">É onde vais hoje</span>':badge((cur-r.c)*52),w:best.c/r.c*100})).join('');
+  SAV.super=Math.max(0,(cur-best.c)*52);$('m_sum').innerHTML=head((cur-best.c)*52,`O mais barato: ${esc(best.n)}, cerca de ${eur.format(best.c)} por semana`,`Comparado com o mesmo carrinho no ${esc(SUPER[ci].n)} (${eur.format(cur)} por semana), contando com uma ida às compras por semana.`);
+  $('m_list').innerHTML=rows.map((r,i)=>`<li><span class="n">${i+1}</span><span class="nm">${esc(r.n)}<span class="d">${r.d}</span></span><span class="v">${eur.format(r.c)}<small>Por semana</small>${r.me?'<span class="save eq">É onde vais hoje</span>':badge((cur-r.c)*52)}<a class="go" href="${r.u}" target="_blank" rel="noopener">Ir às compras</a></span><div class="mt"><span style="width:${best.c/r.c*100}%"></span></div></li>`).join('');
 }
 
 
