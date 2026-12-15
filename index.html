@@ -625,6 +625,10 @@ $('f_geo').addEventListener('click',()=>{const b=$('f_geo');if(!navigator.geoloc
   ()=>{b.textContent='📍 Não deu para saber onde estás. Escreve a localidade.'},{timeout:15000,maximumAge:600000})});
 document.addEventListener('click',e=>{const b=e.target.closest('.cmp,.cmpx');if(b){if(b.classList.contains('cmpx'))CMP.length=0;else{const id=b.dataset.id,i=CMP.indexOf(id);if(i>=0)CMP.splice(i,1);else{CMP.push(id);if(CMP.length>2)CMP.shift()}}combustivel();return}
   if(e.target.id!=='f_retry')return;Object.keys(FUEL).forEach(k=>{if(FUEL[k]==='err')delete FUEL[k]});combustivel()});
+// a DGEG às vezes tem 2 registos do mesmo posto (mesmo sítio, nome parecido): fica só o mais barato
+const STOPW=new Set(['posto','postos','area','servico','servicos','combustiveis','combustivel','abastecimento','estacao','bomba','gasolineira']);
+const tks=s=>norm(s).split(/[^a-z0-9]+/).filter(w=>w.length>=4&&!STOPW.has(w));
+function dedup(rows){const k=[];rows.forEach(p=>{const t=tks(p.n);if(!k.some(q=>hav(q.la,q.lo,p.la,p.lo)<.08&&q.tk.some(w=>t.includes(w))))k.push({...p,tk:t})});return k}
 function combustivel(){
   const q=norm($('f_loc').value),R=+$('f_r').value,t=$('f_t').value,L=v('f_l'),D=FUEL[t];
   const msg=(a,b)=>{SAV.combustivel=0;$('f_sum').innerHTML=`<p>${a}</p>`;$('f_list').innerHTML=`<li class="empty">${b}</li>`};
@@ -633,7 +637,7 @@ function combustivel(){
   if(D==='err')return msg('Não conseguimos falar com o portal da DGEG.','Pode estar em baixo por uns minutos. <button type="button" class="kb" id="f_retry">Tentar outra vez</button>');
   let c=null;if(q===norm(MY)){if(geo)c=geo}else{const p=PL[q];if(p)c=[p.la/p.c,p.lo/p.c]}
   if(!c)return msg(q===norm(MY)?'Carrega outra vez em «Usar a minha localização».':'Não encontrámos essa localidade.','Escreve o nome do teu concelho ou localidade (por exemplo: Sintra, Gaia, Albufeira) ou usa a tua localização.');
-  const rows=D.map(p=>({...p,dist:hav(c[0],c[1],p.la,p.lo)})).filter(p=>p.dist<=R).sort((x,y)=>x.pr-y.pr||x.dist-y.dist);
+  const rows=dedup(D.map(p=>({...p,dist:hav(c[0],c[1],p.la,p.lo)})).filter(p=>p.dist<=R).sort((x,y)=>x.pr-y.pr||x.dist-y.dist));
   if(!rows.length)return msg('Nenhum posto por aqui.','Experimenta ir um bocadinho mais longe.');
   const best=rows[0],worst=rows[rows.length-1],N=25,tot=p=>L?`${eur.format(p*L)} por ${km1.format(L)} litros`:'';
   SAV.combustivel=0;
