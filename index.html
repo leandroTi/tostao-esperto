@@ -308,7 +308,7 @@ ol.rank .v small{display:block;font:600 14px Nunito,sans-serif;color:var(--mute)
     <div class="out" aria-live="polite">
       <div class="sum" id="f_sum"></div>
       <ol class="rank" id="f_list"></ol>
-      <p class="src">Preços oficiais do portal da DGEG (Direção-Geral de Energia e Geologia), lidos no momento em que abres a página. São os preços afixados na bomba, sem descontos de cartões ou aplicações.</p>
+      <p class="src">Preços oficiais do portal da DGEG (Direção-Geral de Energia e Geologia), lidos no momento em que abres a página. São os preços afixados na bomba, sem descontos de cartões ou aplicações. Cada posto avisa a DGEG quando muda o preço: a data ao lado de cada um é a dessa última mudança, e esse preço continua em vigor.</p>
     </div>
   </div>
 </section>
@@ -607,7 +607,7 @@ const hav=(a,b,c,d)=>{const R=6371,t=x=>x*Math.PI/180,dl=t(c-a),dn=t(d-b),h=Math
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toLowerCase();
 const FID={g:[2101,2105],e:[3201,3205],p:[1120]},ESP={g:'gasóleo especial',e:'gasolina especial 95'},FUEL={},PL={},MY='A minha localização';let geo=null,plOK=false;
 const pnum=s=>parseFloat(String(s).replace(/[^\d,]/g,'').replace(',','.'));
-const ddm=s=>s?`${s.slice(8,10)}/${s.slice(5,7)}`:'';
+const ddm=s=>s?`${s.slice(8,10)}/${s.slice(5,7)}${s.length>=16?', '+s.slice(11,16):''}`:'';
 function addPlaces(L){if(plOK)return;plOK=true;const add=(nm,p)=>{if(!nm)return;const k=norm(nm);const o=PL[k]||(PL[k]={n:nm,la:0,lo:0,c:0});o.la+=p.la;o.lo+=p.lo;o.c++};
   const mu=new Set();L.forEach(p=>{add(p.mu,p);add(p.lo2,p);if(p.mu)mu.add(p.mu)});
   $('locs').innerHTML=[...mu].sort((x,y)=>x.localeCompare(y,'pt')).map(l=>`<option value="${esc(l)}">`).join('')}
@@ -633,7 +633,7 @@ function combustivel(){
   const best=rows[0],worst=rows[rows.length-1],N=25,tot=p=>L?`${eur.format(p*L)} por ${km1.format(L)} litros`:'';
   SAV.combustivel=0;
   $('f_sum').innerHTML=`<p>O mais barato<strong>${eur3.format(best.pr)}<span> /litro</span></strong><b class="pm">${tot(best.pr)}</b></p><p>${esc(best.n)} · a ${km1.format(best.dist)} km</p><p class="ref">${rows.length} ${rows.length===1?'posto':'postos'} até ${R} km. Preços oficiais da DGEG.</p>`;
-  $('f_list').innerHTML=rows.slice(0,N).map((r,i)=>`<li><span class="n">${i+1}</span><span class="nm">${esc(r.n)}<span class="d">${r.m?esc(r.m)+' · ':''}A ${km1.format(r.dist)} km · ${esc(r.a)}${r.dt?` · preço de ${ddm(r.dt)}`:''}</span>${r.esp?`<span class="tag">Só tem ${ESP[t]}</span>`:''}</span><span class="v">${eur3.format(r.pr)}<small>${tot(r.pr)}</small><a class="go" href="https://www.google.com/maps/dir/?api=1&destination=${r.la},${r.lo}" target="_blank" rel="noopener">Levar-me lá</a></span><div class="mt"><span style="width:${(worst.pr-r.pr)/((worst.pr-best.pr)||1)*100}%"></span></div></li>`).join('')+(rows.length>N?`<li class="empty">E mais ${rows.length-N} postos mais caros neste raio.</li>`:'');
+  $('f_list').innerHTML=rows.slice(0,N).map((r,i)=>`<li><span class="n">${i+1}</span><span class="nm">${esc(r.n)}<span class="d">${r.m?esc(r.m)+' · ':''}A ${km1.format(r.dist)} km · ${esc(r.a)}${r.dt?` · atualizado a ${ddm(r.dt)}`:''}</span>${r.esp?`<span class="tag">Só tem ${ESP[t]}</span>`:''}</span><span class="v">${eur3.format(r.pr)}<small>${tot(r.pr)}</small><a class="go" href="https://www.google.com/maps/dir/?api=1&destination=${r.la},${r.lo}" target="_blank" rel="noopener">Levar-me lá</a></span><div class="mt"><span style="width:${(worst.pr-r.pr)/((worst.pr-best.pr)||1)*100}%"></span></div></li>`).join('')+(rows.length>N?`<li class="empty">E mais ${rows.length-N} postos mais caros neste raio.</li>`:'');
 }
 
 
