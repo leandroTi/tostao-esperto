@@ -148,6 +148,10 @@ main{border-top:3px solid var(--ink)}
 .gl .gx b{font-family:Fredoka,sans-serif}
 .go{font:600 14px Fredoka,sans-serif;min-height:38px;margin-top:6px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:var(--acc);color:#1d1d1b;cursor:pointer;box-shadow:2px 2px 0 var(--ink);white-space:nowrap}
 .go:active{transform:translate(2px,2px);box-shadow:none}
+.cmp{font:600 14px Fredoka,sans-serif;min-height:38px;margin:6px 0 0 6px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.cmp[aria-pressed=true]{background:var(--sea);color:#fff}
+.cmpbox{margin:10px 0 0;padding:10px 14px;border:2px solid var(--ink);border-radius:14px;background:light-dark(#fff1c2,#4a3d12);flex-basis:100%}
+.cmpbox button{margin-left:8px;font:inherit;font-size:14px;background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer}
 a.go{display:inline-flex;align-items:center;text-decoration:none}
 #f_geo{margin:-4px 0 14px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;max-width:min(92vw,440px);z-index:9;transition:opacity .2s,transform .2s;pointer-events:none}
@@ -308,7 +312,7 @@ ol.rank .v small{display:block;font:600 14px Nunito,sans-serif;color:var(--mute)
     <div class="out" aria-live="polite">
       <div class="sum" id="f_sum"></div>
       <ol class="rank" id="f_list"></ol>
-      <p class="src">Preços oficiais do portal da DGEG (Direção-Geral de Energia e Geologia), lidos no momento em que abres a página. São os preços afixados na bomba, sem descontos de cartões ou aplicações. Cada posto avisa a DGEG quando muda o preço: a data ao lado de cada um é a dessa última mudança, e esse preço continua em vigor.</p>
+      <p class="src">Preços oficiais do portal da DGEG (Direção-Geral de Energia e Geologia), lidos no momento em que abres a página. São os preços afixados na bomba, sem descontos de cartões ou aplicações.</p>
     </div>
   </div>
 </section>
@@ -607,19 +611,20 @@ const hav=(a,b,c,d)=>{const R=6371,t=x=>x*Math.PI/180,dl=t(c-a),dn=t(d-b),h=Math
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toLowerCase();
 const FID={g:[2101,2105],e:[3201,3205],p:[1120]},ESP={g:'gasóleo especial',e:'gasolina especial 95'},FUEL={},PL={},MY='A minha localização';let geo=null,plOK=false;
 const pnum=s=>parseFloat(String(s).replace(/[^\d,]/g,'').replace(',','.'));
-const ddm=s=>s?`${s.slice(8,10)}/${s.slice(5,7)}${s.length>=16?', '+s.slice(11,16):''}`:'';
+const FT={},CMP=[],hm=d=>d.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});
 function addPlaces(L){if(plOK)return;plOK=true;const add=(nm,p)=>{if(!nm)return;const k=norm(nm);const o=PL[k]||(PL[k]={n:nm,la:0,lo:0,c:0});o.la+=p.la;o.lo+=p.lo;o.c++};
   const mu=new Set();L.forEach(p=>{add(p.mu,p);add(p.lo2,p);if(p.mu)mu.add(p.mu)});
   $('locs').innerHTML=[...mu].sort((x,y)=>x.localeCompare(y,'pt')).map(l=>`<option value="${esc(l)}">`).join('')}
 function loadFuel(t){if(FUEL[t])return;FUEL[t]='loading';
   Promise.all(FID[t].map(id=>fetch(`https://precoscombustiveis.dgeg.gov.pt/api/PrecoComb/PesquisarPostos?idsTiposComb=${id}&qtdPorPagina=5000&pagina=1`).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(js=>{
     // postos que só vendem a versão especial (ex.: muitos Prio) entram com essa indicação
-    const seen=new Set(),L=[];js.forEach((j,k)=>(j.resultado||[]).forEach(p=>{if(seen.has(p.Id))return;const o={n:p.Nome,m:p.Marca||'',a:[p.Morada,p.Localidade].filter(Boolean).join(', '),mu:p.Municipio,lo2:p.Localidade,la:+p.Latitude,lo:+p.Longitude,pr:pnum(p.Preco),dt:p.DataAtualizacao,esp:k>0};if(o.pr>0&&isFinite(o.la)&&isFinite(o.lo)&&o.la){seen.add(p.Id);L.push(o)}}));
-    if(!L.length)throw 0;FUEL[t]=L;addPlaces(L);combustivel();raiox()}).catch(()=>{FUEL[t]='err';combustivel()})}
+    const seen=new Set(),L=[];js.forEach((j,k)=>(j.resultado||[]).forEach(p=>{if(seen.has(p.Id))return;const o={n:p.Nome,m:p.Marca||'',a:[p.Morada,p.Localidade].filter(Boolean).join(', '),mu:p.Municipio,lo2:p.Localidade,la:+p.Latitude,lo:+p.Longitude,pr:pnum(p.Preco),id:p.Id,esp:k>0};if(o.pr>0&&isFinite(o.la)&&isFinite(o.lo)&&o.la){seen.add(p.Id);L.push(o)}}));
+    if(!L.length)throw 0;FUEL[t]=L;FT[t]=new Date();addPlaces(L);combustivel();raiox()}).catch(()=>{FUEL[t]='err';combustivel()})}
 $('f_geo').addEventListener('click',()=>{const b=$('f_geo');if(!navigator.geolocation){b.textContent='📍 O teu navegador não deixa saber a localização';return}
   b.textContent='📍 A procurar onde estás…';navigator.geolocation.getCurrentPosition(p=>{geo=[p.coords.latitude,p.coords.longitude];$('f_loc').value=MY;b.textContent='📍 Usar a minha localização';markUsed('combustivel');run()},
   ()=>{b.textContent='📍 Não deu para saber onde estás. Escreve a localidade.'},{timeout:15000,maximumAge:600000})});
-document.addEventListener('click',e=>{if(e.target.id!=='f_retry')return;Object.keys(FUEL).forEach(k=>{if(FUEL[k]==='err')delete FUEL[k]});combustivel()});
+document.addEventListener('click',e=>{const b=e.target.closest('.cmp,.cmpx');if(b){if(b.classList.contains('cmpx'))CMP.length=0;else{const id=b.dataset.id,i=CMP.indexOf(id);if(i>=0)CMP.splice(i,1);else{CMP.push(id);if(CMP.length>2)CMP.shift()}}combustivel();return}
+  if(e.target.id!=='f_retry')return;Object.keys(FUEL).forEach(k=>{if(FUEL[k]==='err')delete FUEL[k]});combustivel()});
 function combustivel(){
   const q=norm($('f_loc').value),R=+$('f_r').value,t=$('f_t').value,L=v('f_l'),D=FUEL[t];
   const msg=(a,b)=>{SAV.combustivel=0;$('f_sum').innerHTML=`<p>${a}</p>`;$('f_list').innerHTML=`<li class="empty">${b}</li>`};
@@ -632,10 +637,20 @@ function combustivel(){
   if(!rows.length)return msg('Nenhum posto por aqui.','Experimenta ir um bocadinho mais longe.');
   const best=rows[0],worst=rows[rows.length-1],N=25,tot=p=>L?`${eur.format(p*L)} por ${km1.format(L)} litros`:'';
   SAV.combustivel=0;
-  $('f_sum').innerHTML=`<p>O mais barato<strong>${eur3.format(best.pr)}<span> /litro</span></strong><b class="pm">${tot(best.pr)}</b></p><p>${esc(best.n)} · a ${km1.format(best.dist)} km</p><p class="ref">${rows.length} ${rows.length===1?'posto':'postos'} até ${R} km. Preços oficiais da DGEG.</p>`;
-  $('f_list').innerHTML=rows.slice(0,N).map((r,i)=>`<li><span class="n">${i+1}</span><span class="nm">${esc(r.n)}<span class="d">${r.m?esc(r.m)+' · ':''}A ${km1.format(r.dist)} km · ${esc(r.a)}${r.dt?` · atualizado a ${ddm(r.dt)}`:''}</span>${r.esp?`<span class="tag">Só tem ${ESP[t]}</span>`:''}</span><span class="v">${eur3.format(r.pr)}<small>${tot(r.pr)}</small><a class="go" href="https://www.google.com/maps/dir/?api=1&destination=${r.la},${r.lo}" target="_blank" rel="noopener">Levar-me lá</a></span><div class="mt"><span style="width:${(worst.pr-r.pr)/((worst.pr-best.pr)||1)*100}%"></span></div></li>`).join('')+(rows.length>N?`<li class="empty">E mais ${rows.length-N} postos mais caros neste raio.</li>`:'');
+  $('f_sum').innerHTML=`<p>O mais barato<strong>${eur3.format(best.pr)}<span> /litro</span></strong><b class="pm">${tot(best.pr)}</b></p><p>${esc(best.n)} · a ${km1.format(best.dist)} km</p><p class="ref">${rows.length} ${rows.length===1?'posto':'postos'} até ${R} km. Preços em vigor, fonte DGEG, consultados hoje às ${hm(FT[t])}.</p>${cmpBox(rows,L)}`;
+  $('f_list').innerHTML=rows.slice(0,N).map((r,i)=>`<li><span class="n">${i+1}</span><span class="nm">${esc(r.n)}<span class="d">${r.m?esc(r.m)+' · ':''}A ${km1.format(r.dist)} km · ${esc(r.a)}</span>${r.esp?`<span class="tag">Só tem ${ESP[t]}</span>`:''}</span><span class="v">${eur3.format(r.pr)}<small>${tot(r.pr)}</small><a class="go" href="https://www.google.com/maps/dir/?api=1&destination=${r.la},${r.lo}" target="_blank" rel="noopener">Levar-me lá</a><button type="button" class="cmp" data-id="${esc(String(r.id))}" aria-pressed="${CMP.includes(String(r.id))}">${CMP.includes(String(r.id))?'A comparar':'Comparar'}</button></span><div class="mt"><span style="width:${(worst.pr-r.pr)/((worst.pr-best.pr)||1)*100}%"></span></div></li>`).join('')+(rows.length>N?`<li class="empty">E mais ${rows.length-N} postos mais caros neste raio.</li>`:'');
 }
 
+function cmpBox(rows,L){
+  const sel=CMP.map(id=>rows.find(r=>String(r.id)===id)).filter(Boolean);
+  if(!sel.length)return '';
+  const x='<button type="button" class="cmpx">Limpar</button>';
+  if(sel.length<2)return `<p class="cmpbox">Escolhe mais um posto para comparar com ${esc(sel[0].n)}.${x}</p>`;
+  const [a,b]=[...sel].sort((p,q)=>p.pr-q.pr),d=b.pr-a.pr;
+  if(d<=0)return `<p class="cmpbox">${esc(a.n)} e ${esc(b.n)} têm o mesmo preço.${x}</p>`;
+  const quanto=L?`<b>${eur.format(d*L)}</b> em ${km1.format(L)} litros`:`<b>${eur3.format(d)}</b> por litro`;
+  return `<p class="cmpbox">Abastecer em ${esc(a.n)} poupa-te ${quanto} face a ${esc(b.n)}.${x}</p>`;
+}
 
 /* ===== AJUDAS COMUNS ===== */
 const go=(n,l)=>l?`<button type="button" class="go" data-n="${esc(n)}" data-l="${esc(l)}">${l}</button>`:'';
