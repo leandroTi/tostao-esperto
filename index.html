@@ -299,7 +299,7 @@ ol.rank .v small{display:block;font:600 14px Nunito,sans-serif;color:var(--mute)
           <label>Até onde vais<select id="f_r"><option value="5">5 km</option><option value="10" selected>10 km</option><option value="20">20 km</option><option value="30">30 km</option></select></label>
           <label>O teu combustível<select id="f_t"><option value="g">Gasóleo simples</option><option value="e">Gasolina 95 simples</option><option value="p">GPL auto</option></select></label>
         </div>
-        <div class="pair"><label>Quantos litros pões de cada vez<input id="f_l" type="number" inputmode="decimal" min="0" value="50"></label><label>Quantas vezes atestas por mês<input id="f_n" type="number" inputmode="decimal" min="0" step="0.5" value="2"></label></div>
+        <label>Quantos litros vais pôr<input id="f_l" type="number" inputmode="decimal" min="0" value="50"></label>
         <div class="gl" data-t="gpl,simples"></div>
         <div class="keep" data-f="ff"><button type="button" class="kb">Guardar para a próxima vez</button><span class="ks"></span></div>
       </form>
@@ -620,7 +620,7 @@ $('f_geo').addEventListener('click',()=>{const b=$('f_geo');if(!navigator.geoloc
   ()=>{b.textContent='📍 Não deu para saber onde estás. Escreve a localidade.'},{timeout:15000,maximumAge:600000})});
 document.addEventListener('click',e=>{if(e.target.id!=='f_retry')return;Object.keys(FUEL).forEach(k=>{if(FUEL[k]==='err')delete FUEL[k]});combustivel()});
 function combustivel(){
-  const q=norm($('f_loc').value),R=+$('f_r').value,t=$('f_t').value,L=v('f_l'),fx=v('f_n'),D=FUEL[t];
+  const q=norm($('f_loc').value),R=+$('f_r').value,t=$('f_t').value,L=v('f_l'),D=FUEL[t];
   const msg=(a,b)=>{SAV.combustivel=0;$('f_sum').innerHTML=`<p>${a}</p>`;$('f_list').innerHTML=`<li class="empty">${b}</li>`};
   if(!D){if(location.hash==='#combustivel'||store.ff||used.has('combustivel'))loadFuel(t);return msg('A ir buscar os preços de hoje…','A ler os preços oficiais de todos os postos do país.')}
   if(D==='loading')return msg('A ir buscar os preços de hoje…','A ler os preços oficiais de todos os postos do país.');
@@ -629,10 +629,10 @@ function combustivel(){
   if(!c)return msg(q===norm(MY)?'Carrega outra vez em «Usar a minha localização».':'Não encontrámos essa localidade.','Escreve o nome do teu concelho ou localidade (por exemplo: Sintra, Gaia, Albufeira) ou usa a tua localização.');
   const rows=D.map(p=>({...p,dist:hav(c[0],c[1],p.la,p.lo)})).filter(p=>p.dist<=R).sort((x,y)=>x.pr-y.pr||x.dist-y.dist);
   if(!rows.length)return msg('Nenhum posto por aqui.','Experimenta ir um bocadinho mais longe.');
-  const best=rows[0],worst=rows[rows.length-1],avg=rows.reduce((a,r)=>a+r.pr,0)/rows.length,yr=x=>x*L*fx*12,N=25;
-  SAV.combustivel=Math.max(0,yr(avg-best.pr));
-  $('f_sum').innerHTML=`${save2(yr(avg-best.pr))}<p>O mais baratinho: ${esc(best.n)}, ${eur3.format(best.pr)}/litro · ${rows.length} ${rows.length===1?'posto':'postos'} até ${R} km</p><p class="ref">Comparado com o preço médio dos postos deste raio (${eur3.format(avg)}/litro), com ${km1.format(L)} L de cada vez e ${km1.format(fx)} vezes por mês. O mais caro do raio está a ${eur3.format(worst.pr)}/litro.</p>`;
-  $('f_list').innerHTML=rows.slice(0,N).map((r,i)=>`<li><span class="n">${i+1}</span><span class="nm">${esc(r.n)}<span class="d">${r.m?esc(r.m)+' · ':''}A ${km1.format(r.dist)} km · ${esc(r.a)}${r.dt?` · preço de ${ddm(r.dt)}`:''}</span></span><span class="v">${eur3.format(r.pr)}<small>${L?eur.format(r.pr*L)+' o depósito':''}</small>${badge(yr(avg-r.pr))}<a class="go" href="https://www.google.com/maps/dir/?api=1&destination=${r.la},${r.lo}" target="_blank" rel="noopener">Levar-me lá</a></span><div class="mt"><span style="width:${(worst.pr-r.pr)/((worst.pr-best.pr)||1)*100}%"></span></div></li>`).join('')+(rows.length>N?`<li class="empty">E mais ${rows.length-N} postos mais caros neste raio.</li>`:'');
+  const best=rows[0],worst=rows[rows.length-1],N=25,tot=p=>L?`${eur.format(p*L)} por ${km1.format(L)} litros`:'';
+  SAV.combustivel=0;
+  $('f_sum').innerHTML=`<p>O mais barato<strong>${eur3.format(best.pr)}<span> /litro</span></strong><b class="pm">${tot(best.pr)}</b></p><p>${esc(best.n)} · a ${km1.format(best.dist)} km</p><p class="ref">${rows.length} ${rows.length===1?'posto':'postos'} até ${R} km. Preços oficiais da DGEG.</p>`;
+  $('f_list').innerHTML=rows.slice(0,N).map((r,i)=>`<li><span class="n">${i+1}</span><span class="nm">${esc(r.n)}<span class="d">${r.m?esc(r.m)+' · ':''}A ${km1.format(r.dist)} km · ${esc(r.a)}${r.dt?` · preço de ${ddm(r.dt)}`:''}</span></span><span class="v">${eur3.format(r.pr)}<small>${tot(r.pr)}</small><a class="go" href="https://www.google.com/maps/dir/?api=1&destination=${r.la},${r.lo}" target="_blank" rel="noopener">Levar-me lá</a></span><div class="mt"><span style="width:${(worst.pr-r.pr)/((worst.pr-best.pr)||1)*100}%"></span></div></li>`).join('')+(rows.length>N?`<li class="empty">E mais ${rows.length-N} postos mais caros neste raio.</li>`:'');
 }
 
 
