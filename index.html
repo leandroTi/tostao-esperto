@@ -109,6 +109,7 @@ main{border-top:3px solid var(--ink)}
 .seg button{font:600 17px Fredoka,sans-serif;min-height:46px;padding:0 18px;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--acc);color:#1d1d1b}
 .hide{display:none!important}
+.evc{margin-top:28px;padding-top:24px;border-top:2.5px dashed var(--ink)}.evh{font:600 24px Fredoka,sans-serif;margin:0 0 6px}
 .fatura{border:2.5px dashed var(--ink);border-radius:16px;padding:14px 16px;margin-bottom:18px;background:var(--card)}
 .fatura .ft{font:600 17px Fredoka,sans-serif;margin:0 0 10px}
 .fatura input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
@@ -208,7 +209,7 @@ ol.rank .v small{display:block;font:600 14px Nunito,sans-serif;color:var(--mute)
 <section class="sim" id="v-inicio">
   <h2>Em que queres poupar <u style="--acc:var(--yel)">hoje?</u></h2>
   <p class="lead">Escolhe um simulador. Em menos de um minuto ficas a saber quanto dá para poupar.</p>
-  <h3 class="hg"><span style="--c:var(--yel)">Casa</span>As contas lá de casa</h3><div class="cards"><a class="card" href="#energia" data-v="energia" style="--c:var(--yel)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></i><b>Energia e gás</b><span>Estás a pagar a mais pela energia e pelo gás?</span><small class="cs"></small><em>Vamos lá →</em></a><a class="card" href="#telecom" data-v="telecom" style="--c:var(--lil)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/></svg></i><b>Internet e TV</b><span>Pacotes de internet, TV e telemóvel mais em conta</span><small class="cs"></small><em>Vamos lá →</em></a><a class="card" href="#solar" data-v="solar" style="--c:var(--sky)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></i><b>Painéis solares</b><span>Em quantos anos se pagam na tua casa</span><small class="cs"></small><em>Vamos lá →</em></a><a class="card" href="#super" data-v="super" style="--c:var(--mint)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 10.5a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg></i><b>Supermercado</b><span>O mesmo carrinho, mais barato</span><small class="cs"></small><em>Vamos lá →</em></a></div><h3 class="hg"><span style="--c:var(--org)">Carro</span>Andar sem gastar demais</h3><div class="cards"><a class="card" href="#combustivel" data-v="combustivel" style="--c:var(--org)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6.5 8h5M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></i><b>Combustível</b><span>Os postos mais baratos perto de ti</span><small class="cs"></small><em>Vamos lá →</em></a><a class="card" href="#eletrico" data-v="eletrico" style="--c:var(--lime)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><b>Carro elétrico</b><span>Compensa trocar? E onde carregar</span><small class="cs"></small><em>Vamos lá →</em></a><a class="card" href="#seguro" data-v="seguro" style="--c:var(--cor)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i><b>Seguro do carro</b><span>As seguradoras lado a lado</span><small class="cs"></small><em>Vamos lá →</em></a></div><h3 class="hg"><span style="--c:var(--pink)">Dinheiro</span>Pedir emprestado sem sustos</h3><div class="cards"><a class="card" href="#credito" data-v="credito" style="--c:var(--pink)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.6a4.5 4.5 0 1 0 0 6.8M7 10.5h6M7 13.5h6"/></svg></i><b>Crédito</b><span>Casa, pessoal ou carro: qual o banco mais barato</span><small class="cs"></small><em>Vamos lá →</em></a></div>
+  <h3 class="hg"><span style="--c:var(--yel)">Casa</span>As contas lá de casa</h3><div class="cards"><a class="card" href="#energia" data-v="energia" style="--c:var(--yel)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></i><b>Energia e gás</b><span>Estás a pagar a mais pela energia e pelo gás?</span><small class="cs"></small><em>Vamos lá →</em></a><a class="card" href="#telecom" data-v="telecom" style="--c:var(--lil)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/></svg></i><b>Internet e TV</b><span>Pacotes de internet, TV e telemóvel mais em conta</span><small class="cs"></small><em>Vamos lá →</em></a><a class="card" href="#solar" data-v="solar" style="--c:var(--sky)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></i><b>Painéis solares</b><span>Em quantos anos se pagam na tua casa</span><small class="cs"></small><em>Vamos lá →</em></a><a class="card" href="#super" data-v="super" style="--c:var(--mint)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 10.5a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg></i><b>Supermercado</b><span>O mesmo carrinho, mais barato</span><small class="cs"></small><em>Vamos lá →</em></a></div><h3 class="hg"><span style="--c:var(--org)">Carro</span>Andar sem gastar demais</h3><div class="cards"><a class="card" href="#combustivel" data-v="combustivel" style="--c:var(--org)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6.5 8h5M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></i><b>Combustível</b><span>Os postos mais baratos perto de ti</span><small class="cs"></small><em>Vamos lá →</em></a><a class="card" href="#seguro" data-v="seguro" style="--c:var(--cor)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i><b>Seguro do carro</b><span>As seguradoras lado a lado</span><small class="cs"></small><em>Vamos lá →</em></a></div><h3 class="hg"><span style="--c:var(--pink)">Dinheiro</span>Pedir emprestado sem sustos</h3><div class="cards"><a class="card" href="#credito" data-v="credito" style="--c:var(--pink)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.6a4.5 4.5 0 1 0 0 6.8M7 10.5h6M7 13.5h6"/></svg></i><b>Crédito</b><span>Casa, pessoal ou carro: qual o banco mais barato</span><small class="cs"></small><em>Vamos lá →</em></a></div>
 </section>
 
 
@@ -295,15 +296,15 @@ ol.rank .v small{display:block;font:600 14px Nunito,sans-serif;color:var(--mute)
       <h2>Onde se atesta <u>mais barato?</u></h2>
       <p class="lead">Escolhe onde estás e até onde estás disposto a ir. Mostramos os postos por perto, do mais baratinho para cima.</p>
       <form class="f" id="ff">
-        <label>Onde estás<small>Escreve o teu concelho ou localidade, em qualquer ponto do país</small>
+        <label id="f_locl">Onde estás<small>Escreve o teu concelho ou localidade, em qualquer ponto do país</small>
           <input id="f_loc" list="locs" value="Lisboa" autocomplete="off"></label>
         <datalist id="locs"></datalist>
         <button type="button" class="kb" id="f_geo">📍 Usar a minha localização</button>
         <div class="pair">
-          <label>Até onde vais<select id="f_r"><option value="5">5 km</option><option value="10" selected>10 km</option><option value="20">20 km</option><option value="30">30 km</option></select></label>
-          <label>O teu combustível<select id="f_t"><option value="g">Gasóleo simples</option><option value="e">Gasolina 95 simples</option><option value="p">GPL auto</option></select></label>
+          <label id="f_rl">Até onde vais<select id="f_r"><option value="5">5 km</option><option value="10" selected>10 km</option><option value="20">20 km</option><option value="30">30 km</option></select></label>
+          <label>O teu combustível<select id="f_t"><option value="g">Gasóleo simples</option><option value="e">Gasolina 95 simples</option><option value="p">GPL auto</option><option value="v">Elétrico</option></select></label>
         </div>
-        <label>Quantos litros vais pôr<input id="f_l" type="number" inputmode="decimal" min="0" value="50"></label>
+        <label><span id="f_lt">Quantos litros vais pôr</span><input id="f_l" type="number" inputmode="decimal" min="0" value="50"></label>
         <div class="gl" data-t="gpl,simples"></div>
         <div class="keep" data-f="ff"><button type="button" class="kb">Guardar para a próxima vez</button><span class="ks"></span></div>
       </form>
@@ -312,7 +313,29 @@ ol.rank .v small{display:block;font:600 14px Nunito,sans-serif;color:var(--mute)
     <div class="out" aria-live="polite">
       <div class="sum" id="f_sum"></div>
       <ol class="rank" id="f_list"></ol>
-      <p class="src">Preços oficiais do portal da DGEG (Direção-Geral de Energia e Geologia), lidos no momento em que abres a página. São os preços afixados na bomba, sem descontos de cartões ou aplicações.</p>
+      <p class="src" id="f_src">Preços oficiais do portal da DGEG (Direção-Geral de Energia e Geologia), lidos no momento em que abres a página. São os preços afixados na bomba, sem descontos de cartões ou aplicações.</p>
+    </div>
+  </div>
+  <div class="grid evc" id="v-eletrico">
+    <div>
+      <h3 class="evh">Compensa mudar para elétrico?</h3>
+      <p class="lead">Compara o que gastas hoje em combustível com o que gastarias a carregar um elétrico, em casa ou na rua.</p>
+      <form class="f" id="fv">
+        <label>Quantos km fazes por ano<input id="v_km" type="number" inputmode="decimal" min="0" step="500" value="15000"></label>
+        <div class="pair">
+          <label>O teu carro gasta (L/100 km)<input id="v_c" type="number" inputmode="decimal" min="0" step="0.1" value="6.5"></label>
+          <label>Preço do combustível (€/L)<small>Vê o preço de hoje aqui em cima</small><input id="v_f" type="number" inputmode="decimal" min="0" step="0.001" value="1.90"></label>
+        </div>
+        <label>Um elétrico gasta (kWh/100 km)<small>A maioria anda entre 14 e 20</small><input id="v_e" type="number" inputmode="decimal" min="0" step="0.5" value="16"></label>
+        <div class="gl" data-t="kwh100,bihorario,mobie"></div>
+        <div class="keep" data-f="fv"><button type="button" class="kb">Guardar para a próxima vez</button><span class="ks"></span></div>
+      </form>
+      <div class="dica" data-k="eletrico"><b>Dica de amigo</b><span>O mais barato é carregar em casa, à noite, com tarifário bi-horário. A rede pública fica para as viagens.</span></div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="sum" id="v_sum"></div>
+      <ol class="rank" id="v_list"></ol>
+      <p class="src">Custo por ano se carregasses sempre dessa forma. Em casa: ofertas oficiais da ERSE a <span class="d_erse">11/12/2026</span>, já com IVA. Na rua: preços médios da rede Mobi.E em 2026, que variam muito de posto para posto. Confirma o preço na aplicação do teu cartão de carregamento.</p>
     </div>
   </div>
 </section>
@@ -338,32 +361,6 @@ ol.rank .v small{display:block;font:600 14px Nunito,sans-serif;color:var(--mute)
       <div class="sum" id="s_sum"></div>
       <ol class="rank" id="s_list"></ol>
       <p class="src">Produção real da capital do teu distrito, calculada com o PVGIS (Comissão Europeia). Contas aproximadas: 70% da energia gasta em casa e o resto vendido à rede a 5 cênt./kWh. Preços: intervalos de mercado publicados em 2026; o orçamento final depende do teu telhado. Pede sempre pelo menos 3 orçamentos.</p>
-    </div>
-  </div>
-</section>
-
-<section class="sim" id="v-eletrico">
-  <a class="back" href="#inicio">← Todos os simuladores</a>
-  <div class="grid">
-    <div>
-      <h2>Carro elétrico: <u>compensa?</u></h2>
-      <p class="lead">Compara o que gastas hoje em combustível com o que gastarias a carregar um elétrico, em casa ou na rua.</p>
-      <form class="f" id="fv">
-        <label>Quantos km fazes por ano<input id="v_km" type="number" inputmode="decimal" min="0" step="500" value="15000"></label>
-        <div class="pair">
-          <label>O teu carro gasta (L/100 km)<input id="v_c" type="number" inputmode="decimal" min="0" step="0.1" value="6.5"></label>
-          <label>Preço do combustível (€/L)<small>Vê o preço de hoje no simulador de combustível</small><input id="v_f" type="number" inputmode="decimal" min="0" step="0.001" value="1.90"></label>
-        </div>
-        <label>Um elétrico gasta (kWh/100 km)<small>A maioria anda entre 14 e 20</small><input id="v_e" type="number" inputmode="decimal" min="0" step="0.5" value="16"></label>
-        <div class="gl" data-t="kwh100,bihorario,mobie"></div>
-        <div class="keep" data-f="fv"><button type="button" class="kb">Guardar para a próxima vez</button><span class="ks"></span></div>
-      </form>
-      <div class="dica" data-k="eletrico"><b>Dica de amigo</b><span>O mais barato é carregar em casa, à noite, com tarifário bi-horário. A rede pública fica para as viagens.</span></div>
-    </div>
-    <div class="out" aria-live="polite">
-      <div class="sum" id="v_sum"></div>
-      <ol class="rank" id="v_list"></ol>
-      <p class="src">Custo por ano se carregasses sempre dessa forma. Em casa: ofertas oficiais da ERSE a <span class="d_erse">11/12/2026</span>, já com IVA. Na rua: preços médios da rede Mobi.E em 2026, que variam muito de posto para posto. Confirma o preço na aplicação do teu cartão de carregamento.</p>
     </div>
   </div>
 </section>
@@ -629,7 +626,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('.cmp,.cmpx');if(
 const STOPW=new Set(['posto','postos','area','servico','servicos','combustiveis','combustivel','abastecimento','estacao','bomba','gasolineira']);
 const tks=s=>norm(s).split(/[^a-z0-9]+/).filter(w=>w.length>=4&&!STOPW.has(w));
 function dedup(rows){const k=[];rows.forEach(p=>{const t=tks(p.n);if(!k.some(q=>hav(q.la,q.lo,p.la,p.lo)<.08&&q.tk.some(w=>t.includes(w))))k.push({...p,tk:t})});return k}
+const SRC_DGEG=$('f_src').innerHTML;
 function combustivel(){
+  const ev=$('f_t').value==='v';['f_locl','f_geo','f_rl','locs'].forEach(i=>$(i).classList.toggle('hide',ev));
+  const fd=document.querySelector('#v-combustivel .dica[data-k]'),dk=ev?'eletrico':'combustivel';if(fd&&fd.dataset.k!==dk){fd.dataset.k=dk;dicas()}
+  $('f_lt').textContent=ev?'Quantos kWh vais carregar':'Quantos litros vais pôr';
+  $('f_src').innerHTML=ev?`Em casa: ofertas oficiais da ERSE a ${esc((window.TE_DADOS||{}).ERSE_DATA||'11/12/2026')}, já com IVA. Na rua: preços médios da rede Mobi.E em 2026. Não há preços oficiais posto a posto: o preço final depende do teu cartão de carregamento.`:SRC_DGEG;
+  if(ev){SAV.combustivel=0;const L=v('f_l'),rows=CARGA.map(o=>({...o,tot:L*o.p})).sort((a,b)=>a.p-b.p),best=rows[0],worst=rows[rows.length-1];
+    $('f_sum').innerHTML=`<p>O mais barato<strong>${eur3.format(best.p)}<span> /kWh</span></strong>${L?`<b class="pm">${eur.format(best.tot)} por ${km1.format(L)} kWh</b>`:''}</p><p>${esc(best.n)}</p>`;
+    $('f_list').innerHTML=rows.map((r,i)=>`<li><span class="n">${i+1}</span><span class="nm">${esc(r.n)}${r.t?`<span class="d">${esc(r.t)}</span>`:''}</span><span class="v">${eur3.format(r.p)}<small>${L?`${eur.format(r.tot)} por ${km1.format(L)} kWh`:'por kWh'}</small></span><div class="mt"><span style="width:${(worst.p-r.p)/((worst.p-best.p)||1)*100}%"></span></div></li>`).join('');
+    return}
   const q=norm($('f_loc').value),R=+$('f_r').value,t=$('f_t').value,L=v('f_l'),D=FUEL[t];
   const msg=(a,b)=>{SAV.combustivel=0;$('f_sum').innerHTML=`<p>${a}</p>`;$('f_list').innerHTML=`<li class="empty">${b}</li>`};
   if(!D){if(location.hash==='#combustivel'||store.ff||used.has('combustivel'))loadFuel(t);return msg('A ir buscar os preços de hoje…','A ler os preços oficiais de todos os postos do país.')}
@@ -863,7 +869,7 @@ function raiox(){
   const tot=vs.reduce((a,k)=>a+SAV[k],0);
   if(!vs.length){document.querySelectorAll('.card .cs').forEach(c=>c.textContent='');$('rx').innerHTML=`<div><h3>O teu raio-X</h3><div class="tot">0 €<span> /ano</span></div></div><p style="grid-column:auto">Escolhe um simulador aqui em baixo. Vamos somando aqui tudo o que dá para poupares.</p>`;return}
   document.querySelectorAll('.card').forEach(c=>{const k=c.dataset.v;c.querySelector('.cs').textContent=vs.includes(k)?`Poupas ${eur.format(SAV[k])}/ano`:''});
-  $('rx').innerHTML=`<div><h3>O teu raio-X: dá para poupar</h3><div class="tot">${eur.format(tot)}<span> /ano</span></div><b class="pm">ou seja, ${eur.format(tot/12)} por mês</b></div><ul>${vs.map(k=>`<li><a href="#${k}" style="--c:var(--${VNAME[k][1]})"><i></i>${VNAME[k][0]} <b>${eur.format(SAV[k])}</b></a></li>`).join('')}</ul>${car?`<p>${car}</p>`:''}`;
+  $('rx').innerHTML=`<div><h3>O teu raio-X: dá para poupar</h3><div class="tot">${eur.format(tot)}<span> /ano</span></div><b class="pm">ou seja, ${eur.format(tot/12)} por mês</b></div><ul>${vs.map(k=>`<li><a href="#${k==='eletrico'?'combustivel':k}" style="--c:var(--${VNAME[k][1]})"><i></i>${VNAME[k][0]} <b>${eur.format(SAV[k])}</b></a></li>`).join('')}</ul>${car?`<p>${car}</p>`:''}`;
 }
 
 /* ===== PALAVRAS DIFÍCEIS ===== */
@@ -909,8 +915,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('.go');if(!b||b.t
 let ready=false;
 const run=()=>{energia();credito();combustivel();solar();eletrico();telecom();seguro();supermercado();raiox();if(ready)autosave()};
 document.querySelectorAll('form').forEach(f=>{f.addEventListener('input',run);f.addEventListener('change',run);f.addEventListener('submit',e=>e.preventDefault())});
-const views=['inicio','energia','credito','combustivel','solar','eletrico','telecom','seguro','super'];
-function route(){const h=location.hash.slice(1),cur=views.includes(h)?h:'inicio';
+const views=['inicio','energia','credito','combustivel','solar','telecom','seguro','super'];
+function route(){let h=location.hash.slice(1);if(h==='eletrico'){h='combustivel';try{history.replaceState(null,'','#combustivel')}catch(e){}}const cur=views.includes(h)?h:'inicio';
   views.forEach(x=>$('v-'+x).classList.toggle('on',x===cur));
   document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===cur));
   document.querySelectorAll('.dd').forEach(d=>{const a=d.querySelector(`a[data-v="${cur}"]`);d.classList.toggle('cur',!!a);
